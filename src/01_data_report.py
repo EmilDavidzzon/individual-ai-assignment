@@ -303,20 +303,26 @@ L += ["", "## 8. Outcomes, all customers pooled", "",
       "Pooled over the three arms. **Not** a comparison between arms.", ""]
 sp = d["spend"]
 spenders = sp[sp > 0]
+n_sp = fmt(int(len(spenders)))
 L += md_table(
-    ["Outcome", "Value"],
+    ["Outcome", "Sample", "N", "Value"],
     [
-        ["`visit`: share = 1", pct(int((d.visit == 1).sum()), N)],
-        ["`conversion`: share = 1", pct(int((d.conversion == 1).sum()), N)],
-        ["`spend`: mean per customer (USD, zeros included)", fmt(float(sp.mean()))],
-        ["`spend`: customers with spend > 0", fmt(int(len(spenders)))],
-        ["`spend` > 0: min / median / max (USD)",
+        ["`visit`: share = 1", "all customers", fmt(N), pct(int((d.visit == 1).sum()), N)],
+        ["`conversion`: share = 1", "all customers", fmt(N),
+         pct(int((d.conversion == 1).sum()), N)],
+        ["`spend`: mean per customer (USD, zeros included)", "all customers", fmt(N),
+         fmt(float(sp.mean()))],
+        ["`spend`: customers with spend > 0", "all customers", fmt(N), n_sp],
+        ["`spend`: min / median / max (USD)", "only customers with spend > 0", n_sp,
          f"{fmt(float(spenders.min()))} / {fmt(float(spenders.median()))} / {fmt(float(spenders.max()))}"
          if len(spenders) else "n/a"],
-        ["`spend` > 0: 99th percentile (USD)",
+        ["`spend`: 99th percentile (USD)", "only customers with spend > 0", n_sp,
          fmt(float(spenders.quantile(0.99))) if len(spenders) else "n/a"],
     ],
 )
+L += ["", "Among all customers the spend quartiles are in section 3 (N = "
+      f"{fmt(N)}); the min / median / max / 99th percentile rows above use only the "
+      f"{n_sp} customers with spend > 0."]
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(L) + "\n", encoding="utf-8")

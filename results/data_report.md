@@ -218,11 +218,13 @@ README does not say how `newbie` relates to `recency`; shown for inspection only
 
 Pooled over the three arms. **Not** a comparison between arms.
 
-| Outcome | Value |
-|---|---|
-| `visit`: share = 1 | 14.68% |
-| `conversion`: share = 1 | 0.90% |
-| `spend`: mean per customer (USD, zeros included) | 1.05 |
-| `spend`: customers with spend > 0 | 578 |
-| `spend` > 0: min / median / max (USD) | 29.99 / 80.80 / 499.00 |
-| `spend` > 0: 99th percentile (USD) | 499.00 |
+| Outcome | Sample | N | Value |
+|---|---|---|---|
+| `visit`: share = 1 | all customers | 64,000 | 14.68% |
+| `conversion`: share = 1 | all customers | 64,000 | 0.90% |
+| `spend`: mean per customer (USD, zeros included) | all customers | 64,000 | 1.05 |
+| `spend`: customers with spend > 0 | all customers | 64,000 | 578 |
+| `spend`: min / median / max (USD) | only customers with spend > 0 | 578 | 29.99 / 80.80 / 499.00 |
+| `spend`: 99th percentile (USD) | only customers with spend > 0 | 578 | 499.00 |
+
+Among all customers the spend quartiles are in section 3 (N = 64,000); the min / median / max / 99th percentile rows above use only the 578 customers with spend > 0.
