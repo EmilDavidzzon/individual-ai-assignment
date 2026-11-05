@@ -8,8 +8,9 @@ Choices that plan.md does not settle. Columns: step, type (preprocessing / speci
 |---|---|
 | src/00_deidentify.py, data/derived/email_test.csv | claude-opus-5-5 |
 | src/01_data_report.py, results/data_report.md | claude-opus-5-5 |
+| src/02_balance.py, results/balance.md, results/balance_smd.png | claude-opus-5-5 |
 
-No subagents used so far. No randomness so far, so no seeds.
+No subagents used so far. No randomness so far (02_balance.py uses none), so no seeds.
 
 ## Assumptions about the data (AGENTS.md rule 3)
 
@@ -32,3 +33,14 @@ No subagents used so far. No randomness so far, so no seeds.
 | 01 data report | specification | how to treat `mens = womens = 0` (README silent) | Report the count, keep rows | README doesn't say whether it can happen. Result: 0 such rows, so the point is moot for now. | No |
 | 01 data report | specification | how `newbie` relates to `recency` (README silent) | Report the cross-tab only, no rule | README does not define the link. | No |
 | 01 data report | specification | extra checks not in the plan | Added: rows at the maximum of `history` / `spend`; most frequent `history` values; how many duplicate rows have `history` = 29.99 | The first run showed 6,562 duplicate rows and a `spend` 99th percentile equal to its max (both computed on the 578 customers with spend > 0); these checks help explain them. | No |
+| 02 balance | preprocessing | read all columns / read baseline + `segment` only | `usecols` = 8 baseline columns + `segment` | User asked not to look at any outcome; outcomes are then never loaded. | No (follows user's instruction) |
+| 02 balance | preprocessing | keep / drop the 6,562 exact duplicate rows | Keep all 64,000 rows | plan.md estimand uses all customers as randomized. | No |
+| 02 balance | specification | which comparisons | Three pairs (Mens vs No, Womens vs No, Mens vs Womens) plus tests across all three arms | plan.md says "across the three arms"; the two primary contrasts are vs No E-Mail. | No |
+| 02 balance | specification | metric set | Per-arm mean/SD/median or share; difference, SMD (denominator sqrt of average of the two variances), Welch t-test; chi-square of independence (categorical/binary, and `recency` as 12 categories); one-way ANOVA and Kruskal–Wallis (`recency`, `history`); chi-square goodness of fit of arm sizes vs equal thirds | plan.md names no metric; these are standard and cover means, shares and the skew in `history`. | No |
+| 02 balance | specification | categorical coding | One 0/1 indicator per category for `history_segment`, `zip_code`, `channel` | Lets each category be compared and given an SMD. | No |
+| 02 balance | specification | extra baseline row | Added share with `history` = 29.99 | Value behind most duplicate rows (data report); a baseline value, so allowed. | No |
+| 02 balance | specification | joint test | Per e-mail arm vs No E-Mail: OLS of arm indicator on `recency`, `history` (numeric), `mens`, `womens`, `newbie`, dummies for `history_segment`, `zip_code`, `channel` (first category alphabetically = reference); Wald F-test that all 15 slopes = 0 | Tests whether the baseline columns together predict assignment. Linear model rather than logit, for simplicity. | No |
+| 02 balance | inference | SEs in the joint test | HC2 robust | The outcome is 0/1, so errors are heteroskedastic by construction. | No |
+| 02 balance | inference | multiplicity | No adjustment; report the count of tests (72) and of p < 0.05 | plan.md's Holm adjustment covers only the two primary outcome comparisons. | No |
+| 02 balance | inference | verdict / threshold (e.g. abs(SMD) < 0.1) | Numbers only, no verdict, no threshold lines in the figure | plan.md has no balance decision rule (AGENTS.md rule 11). | No |
+| 02 balance | specification | figure colours | First three default categorical slots (#2a78d6, #eb6834, #1baf7a) plus distinct marker shapes | Palette validator could not be run (Node not installed); shapes give a second cue besides colour. | No |
