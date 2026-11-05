@@ -42,6 +42,7 @@ Why 1 point (set before any analysis): break-even lift for an e-mail costing abo
 - Against B: in the heterogeneity tests below, the interaction is not significant and its confidence interval excludes differences larger than the smallest effect that matters.
 - Against C: either primary comparison meets "Effect".
 - "Small effect" counts as neither "Effect" nor "No meaningful effect" in this section.
+- A significant negative interaction (the e-mail works better on customers who did not buy that category before) also counts against B.
 
 ## Secondary outcomes
 

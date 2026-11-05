@@ -11,6 +11,8 @@ Choices that plan.md does not settle. Columns: step, type (preprocessing / speci
 | src/02_balance.py, results/balance.md, results/balance_smd.png | claude-opus-5-5 |
 | src/03_primary_visit.py, results/primary_visit.md | claude-opus-5-5 |
 | src/04_secondary.py, results/secondary_outcomes.md | claude-opus-5-5 |
+| src/05_heterogeneity_confirmatory.py, results/heterogeneity_confirmatory.md | claude-opus-5-5 |
+| src/06_heterogeneity_exploratory.py, results/heterogeneity_exploratory.md, results/heterogeneity_exploratory.png | claude-opus-5-5 |
 
 No subagents used so far. Seeds: only src/04_secondary.py uses randomness (bootstrap), seed 20261105 via numpy.random.default_rng; 00–03 use none.
 
@@ -69,3 +71,12 @@ No subagents used so far. Seeds: only src/04_secondary.py uses randomness (boots
 | 04 secondary | inference | extra check for skew | Percentile bootstrap 95% CI, B = 5,000, resampling within each arm, seed 20261105 | `spend` is very skewed (578 buyers of 64,000; 12 at the $499 max); checks the normal CI. | No |
 | 04 secondary | specification | spend among buyers only | Not estimated | Conditioning on purchase selects on a post-assignment outcome, so the comparison is not randomized; not plan.md's estimand. | No |
 | 04 secondary | preprocessing | sample | All 64,000 rows (`segment`, `conversion`, `spend` only); duplicates kept; spend = 0 for non-buyers as in the data | plan.md: per customer, zeros counted. | No |
+| 05 heterogeneity (after primary results known, before any interaction estimated) | inference | meaning of "not significant" in Against B | Unadjusted two-sided p ≥ 0.05, each interaction judged on its own | Settled by the user. | Yes: user's pick |
+| 05 heterogeneity (after primary results known, before any interaction estimated) | inference | meaning of "CI excludes differences larger than the smallest effect that matters" in Against B | Upper bound of the interaction's plain 95% CI below +1 pp | Settled by the user; 1 pp is the decision rule's threshold. | Yes: user's pick |
+| 05 heterogeneity (after primary results known, before any interaction estimated) | specification | plan.md change | Added to "Results that would contradict each mechanism": "A significant negative interaction (the e-mail works better on customers who did not buy that category before) also counts against B." | User's wording, added at the user's request. Primary results (steps 2–3) were known; no interaction had been estimated. | Yes: user asked |
+| 05 heterogeneity | inference | meaning of "significant" in the new negative-interaction line | Unadjusted two-sided p < 0.05 and estimate < 0 | My reading, consistent with the user's reading of "not significant" above. | No |
+| 05 heterogeneity | specification | interaction scale and model | Additive (pp): OLS visit ~ T + G + T:G within the e-mail arm + No E-Mail; HC2 SE; plain 95% CI; interaction = effect among G = 1 minus effect among G = 0 | Matches the primary estimand (difference in visit rates); saturated model so the coefficient equals the difference of raw subgroup differences. | No |
+| 06 heterogeneity exploratory | specification | outcome for exploratory subgroups | `visit` only | Primary outcome; conversion has 122–267 buyers per arm, too few to split. | No |
+| 06 heterogeneity exploratory | specification | subgroup coding | Native levels: recency 12 values, history_segment 7 bands (for `history`), zip_code 3, newbie 2, channel 3; plus Mens E-Mail × womens and Womens E-Mail × mens | No cut points invented; history_segment is the data's own banding. Cross pairings are "other subgroups", so exploratory. | No |
+| 06 heterogeneity exploratory | inference | heterogeneity test per variable | Omnibus HC2 Wald F-test that all T × level interactions = 0, within e-mail arm + No E-Mail | One test per variable × arm instead of many pairwise level tests. | No |
+| 06 heterogeneity exploratory | inference | multiplicity | Per-level CIs unadjusted (labelled); omnibus table shows unadjusted p and Holm-adjusted p across all exploratory omnibus tests; counts at p < 0.05 for both | Holm column at the user's request. | Yes: user asked for Holm column |
