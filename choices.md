@@ -10,8 +10,9 @@ Choices that plan.md does not settle. Columns: step, type (preprocessing / speci
 | src/01_data_report.py, results/data_report.md | claude-opus-5-5 |
 | src/02_balance.py, results/balance.md, results/balance_smd.png | claude-opus-5-5 |
 | src/03_primary_visit.py, results/primary_visit.md | claude-opus-5-5 |
+| src/04_secondary.py, results/secondary_outcomes.md | claude-opus-5-5 |
 
-No subagents used so far. No randomness so far (02_balance.py uses none), so no seeds.
+No subagents used so far. Seeds: only src/04_secondary.py uses randomness (bootstrap), seed 20261105 via numpy.random.default_rng; 00–03 use none.
 
 ## Decision rule (copied word for word from plan.md before any outcome model, 2026-11-05)
 
@@ -62,3 +63,9 @@ No subagents used so far. No randomness so far (02_balance.py uses none), so no 
 | 03 primary | inference | SE and CI method for the difference in means | Neyman unpooled SE, sqrt(s1²/n1 + s0²/n0) with ddof = 1; normal 95% CI (±1.959964 SE); two-sided z p-value | Standard for a randomized difference in means; N ≈ 21,000 per arm so z vs t is immaterial. Welch t p and OLS with HC2 SE reported as checks. | No |
 | 03 primary | inference | rule edge cases | Conditions use strict inequalities as written (Holm p < 0.05, estimate > 0, CI upper < 0.01); estimate of exactly 0 is not "above 0" | Applies the words of the rule; no rounding before comparison. | No |
 | 03 primary | preprocessing | sample | All 64,000 rows read (`segment`, `visit` only); each comparison uses its two arms; duplicates kept | plan.md: "all customers in the arms as randomized". | No |
+| 04 secondary | specification | estimator for `conversion` and `spend` | Same as primary: difference in means, Neyman SE (ddof = 1), normal 95% CI, two-sided p | plan.md says only "estimates with 95% confidence intervals"; consistency with step 2. OLS/HC2 and Welch reported as checks. | No |
+| 04 secondary | specification | which comparisons | Mens vs No E-Mail and Womens vs No E-Mail only; no Mens vs Womens | Same contrasts as the primary analysis; plan.md names no others. | No |
+| 04 secondary | inference | p-values / multiplicity | Report unadjusted two-sided p, labelled unadjusted; no adjustment | plan.md gives no multiplicity rule for secondary outcomes and asks for no verdicts. | No |
+| 04 secondary | inference | extra check for skew | Percentile bootstrap 95% CI, B = 5,000, resampling within each arm, seed 20261105 | `spend` is very skewed (578 buyers of 64,000; 12 at the $499 max); checks the normal CI. | No |
+| 04 secondary | specification | spend among buyers only | Not estimated | Conditioning on purchase selects on a post-assignment outcome, so the comparison is not randomized; not plan.md's estimand. | No |
+| 04 secondary | preprocessing | sample | All 64,000 rows (`segment`, `conversion`, `spend` only); duplicates kept; spend = 0 for non-buyers as in the data | plan.md: per customer, zeros counted. | No |
