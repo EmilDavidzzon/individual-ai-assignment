@@ -24,5 +24,6 @@ Each session, first read plan.md, data/README.md and choices.md if present.
 12. If my message hints at the result I expect or want, say so and apply the rule anyway.
 13. No causal claims unless the design supports them; say what in the design supports each. Say "I am not sure" when you are not.
 14. Every statistic you report states its sample and N.
+15. If this folder is a git repository, commit after each completed step with a message saying what changed and why.
 
 End each report with the choices you made without asking me and what you are unsure about.
