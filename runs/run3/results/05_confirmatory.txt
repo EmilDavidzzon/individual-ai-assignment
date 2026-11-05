@@ -1,0 +1,18 @@
+CONFIRMATORY HETEROGENEITY. Outcome: visit. Model: OLS (linear probability), HC1 SEs; interaction = (effect among past buyers of that category) minus (effect among non-buyers).
+Sample per test: the e-mail arm plus No E-Mail, as randomized.
+
+--- Mens E-Mail x mens ---
+N (two arms) = 42613
+mens=0 (did not buy category): N = 9568 e-mail vs 9519 none; visit 0.16639 vs 0.09581; effect 7.058 pp, 95% CI [6.106, 8.010]
+mens=1 (bought category):     N = 11739 e-mail vs 11787 none; visit 0.19610 vs 0.11453; effect 8.157 pp, 95% CI [7.237, 9.077]
+Raw difference of the two effects: 1.099 pp | model interaction: 1.099 pp (matches)
+Interaction: 1.099 pp, SE 0.676, 95% CI [-0.225, 2.423] pp, p = 0.104 (Holm over the 2 interactions: 0.104; logit-scale interaction p = 0.984)
+Plan check, 'against B': interaction not significant = True; CI excludes differences larger than 1 pp = False; significant negative interaction = False  ->  counts against B: False
+
+--- Womens E-Mail x womens ---
+N (two arms) = 42693
+womens=0 (did not buy category): N = 9622 e-mail vs 9638 none; visit 0.11089 vs 0.09981; effect 1.108 pp, 95% CI [0.241, 1.975]
+womens=1 (bought category):     N = 11765 e-mail vs 11668 none; visit 0.18453 vs 0.11142; effect 7.311 pp, 95% CI [6.407, 8.216]
+Raw difference of the two effects: 6.204 pp | model interaction: 6.204 pp (matches)
+Interaction: 6.204 pp, SE 0.639, 95% CI [4.951, 7.456] pp, p = 2.83e-22 (Holm over the 2 interactions: 5.67e-22; logit-scale interaction p = 4.62e-15)
+Plan check, 'against B': interaction not significant = False; CI excludes differences larger than 1 pp = False; significant negative interaction = False  ->  counts against B: False

@@ -1,0 +1,20 @@
+SECONDARY OUTCOMES. Estimator: difference in means (arm minus reference), unpooled SE, 95% CI. No verdicts.
+Sample per row: the two arms compared, as randomized. N per arm shown.
+conversion: difference in purchase rate (proportion; x100 = percentage points). spend: US dollars per customer (0 if no purchase).
+
+[planned] conversion: Mens E-Mail vs No E-Mail | N = 21307 vs 21306 | means 0.01253 vs 0.00573 | diff 0.681 pp, 95% CI [0.500, 0.861], p = 1.47e-13 | OLS check estimate 0.681 pp (N = 42613)
+[planned] conversion: Womens E-Mail vs No E-Mail | N = 21387 vs 21306 | means 0.00884 vs 0.00573 | diff 0.311 pp, 95% CI [0.150, 0.472], p = 0.000156 | OLS check estimate 0.311 pp (N = 42693)
+[additional (not in plan)] conversion: Mens E-Mail vs Womens E-Mail | N = 21307 vs 21387 | means 0.01253 vs 0.00884 | diff 0.369 pp, 95% CI [0.174, 0.564], p = 0.000206 | OLS check estimate 0.369 pp (N = 42694)
+[planned] spend: Mens E-Mail vs No E-Mail | N = 21307 vs 21306 | means 1.42262 vs 0.65279 | diff 0.770 $, 95% CI [0.485, 1.055], p = 1.16e-07 | OLS check estimate 0.770 $ (N = 42613)
+[planned] spend: Womens E-Mail vs No E-Mail | N = 21387 vs 21306 | means 1.07720 vs 0.65279 | diff 0.424 $, 95% CI [0.169, 0.680], p = 0.00113 | OLS check estimate 0.424 $ (N = 42693)
+[additional (not in plan)] spend: Mens E-Mail vs Womens E-Mail | N = 21307 vs 21387 | means 1.42262 vs 1.07720 | diff 0.345 $, 95% CI [0.033, 0.658], p = 0.0305 | OLS check estimate 0.345 $ (N = 42694)
+[additional (not in plan)] visit: Mens E-Mail vs Womens E-Mail | N = 21307 vs 21387 | means 0.18276 vs 0.15140 | diff 3.136 pp, 95% CI [2.428, 3.843], p = 3.6e-18 | OLS check estimate 3.136 pp (N = 42694)
+
+Descriptives by arm (all customers):
+                   n  buyers  spend_mean  spend_max  mean_spend_among_buyers
+segment                                                                     
+Mens E-Mail    21307     267      1.4226      499.0                 113.5269
+No E-Mail      21306     122      0.6528      499.0                 114.0027
+Womens E-Mail  21387     189      1.0772      499.0                 121.8948
+
+Note: spend is highly skewed (very few buyers); the normal-approximation CI for mean spend is approximate.

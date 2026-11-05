@@ -1,0 +1,5 @@
+Joint balance test. Sample: all customers, N = 64000 (per arm: {'No E-Mail': 21306, 'Mens E-Mail': 21307, 'Womens E-Mail': 21387}).
+Multinomial logit of arm on recency, history, mens, womens, newbie, zip_code, channel dummies (history_segment omitted: it is a banding of history).
+LR chi2(18) = 11.130, p = 0.8888
+Max |SMD| across all rows of the table: 0.0164
+Number of omnibus tests with p<0.05 (counting each variable once): 0 of 8

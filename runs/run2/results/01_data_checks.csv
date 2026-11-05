@@ -1,0 +1,7 @@
+metric,value
+n_rows,64000.0
+n_columns_input,12.0
+n_duplicate_rows,6562.0
+history_min,29.99
+share_dup_rows_at_history_min,0.9916164527115536
+n_missing_total,0.0

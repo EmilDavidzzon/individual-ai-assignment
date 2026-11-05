@@ -1,0 +1,105 @@
+Sample: all customers in data/derived/email_clean.csv, N = 64000
+
+dtypes:
+ recency              int64
+history_segment        str
+history            float64
+mens                 int64
+womens               int64
+zip_code               str
+newbie               int64
+channel                str
+segment                str
+visit                int64
+conversion           int64
+spend              float64
+
+missing values per column (NaN):
+ recency            0
+history_segment    0
+history            0
+mens               0
+womens             0
+zip_code           0
+newbie             0
+channel            0
+segment            0
+visit              0
+conversion         0
+spend              0
+
+empty/whitespace strings per text column:
+  history_segment: 0
+  zip_code: 0
+  channel: 0
+  segment: 0
+
+value counts, categorical:
+
+segment:
+segment
+Mens E-Mail      21307
+No E-Mail        21306
+Womens E-Mail    21387
+
+zip_code:
+zip_code
+Rural         9563
+Surburban    28776
+Urban        25661
+
+channel:
+channel
+Multichannel     7762
+Phone           28021
+Web             28217
+
+history_segment:
+history_segment
+1) $0 - $100        22970
+2) $100 - $200      14254
+3) $200 - $350      12289
+4) $350 - $500       6409
+5) $500 - $750       4911
+6) $750 - $1,000     1859
+7) $1,000 +          1308
+
+value counts, binary columns:
+  mens: {0: 28734, 1: 35266}
+  womens: {0: 28818, 1: 35182}
+  newbie: {0: 31856, 1: 32144}
+  visit: {0: 54606, 1: 9394}
+  conversion: {0: 63422, 1: 578}
+
+numeric summaries:
+           count        mean         std    min    25%     50%       75%      max
+recency  64000.0    5.763734    3.507592   1.00   2.00    6.00    9.0000    12.00
+history  64000.0  242.085656  256.158608  29.99  64.66  158.11  325.6575  3345.93
+spend    64000.0    1.050908   15.036448   0.00   0.00    0.00    0.0000   499.00
+
+recency value counts: {1: 8952, 2: 7537, 3: 5904, 4: 5077, 5: 4510, 6: 4605, 7: 4078, 8: 3495, 9: 6441, 10: 7565, 11: 3504, 12: 2332}
+
+Consistency checks:
+  spend < 0: 0
+  history < 0: 0
+  conversion==0 but spend>0: 0
+  conversion==1 but spend==0: 0
+  conversion==1 but visit==0: 0 (a purchase without a recorded visit; possible if purchase was by phone/store)
+  mens==0 & womens==0: 0
+  mens==1 & womens==1: 6448
+  newbie==1 with history==0: 0
+
+history range within each history_segment band:
+                      min      max  count
+history_segment                          
+1) $0 - $100        29.99    99.99  22970
+2) $100 - $200     100.00   199.98  14254
+3) $200 - $350     200.00   349.96  12289
+4) $350 - $500     350.01   499.95   6409
+5) $500 - $750     500.00   749.79   4911
+6) $750 - $1,000   750.01   999.75   1859
+7) $1,000 +       1000.15  3345.93   1308
+
+fully duplicated rows (no ID exists, so identical rows may be different customers; NOT dropped): 6562
+
+N per arm: {'Womens E-Mail': 21387, 'Mens E-Mail': 21307, 'No E-Mail': 21306}

@@ -1,0 +1,31 @@
+PRIMARY ANALYSIS. Outcome: visit (0/1). Estimator: difference in means, unpooled SE, 95% CI.
+Sample per comparison: the two arms compared, as randomized (no exclusions).
+
+Decision rule (plan.md, quoted word for word):
+Written before any outcome analysis. Applied to each primary comparison separately.
+- Effect: Holm-adjusted p < 0.05 and the estimate is above 0.
+- No meaningful effect: the upper bound of the 95% confidence interval is below 1 percentage point.
+- Small effect: if both "Effect" and "No meaningful effect" hold, the verdict is "Small effect": a real effect, below the 1 percentage point that matters.
+- Otherwise: inconclusive.
+
+--- Mens E-Mail vs No E-Mail ---
+N per arm: Mens E-Mail n = 21307, No E-Mail n = 21306
+Raw visit rate: e-mail arm 0.18276, No E-Mail 0.10617; raw difference 0.07659 (7.659 pp)
+Model check (OLS visit~treat, HC1; N = 42613): estimate 0.07659, SE 0.00339  -> matches raw difference: True
+Primary estimate: 7.659 pp, SE 0.339 pp, 95% CI [6.995, 8.323] pp
+p (unadjusted, two-sided) = 2.74e-113; Holm-adjusted p (over the 2 primary comparisons) = 5.48e-113
+Rule check: Effect = True (Holm p < 0.05 and estimate > 0); No meaningful effect = False (CI upper bound 8.323 pp < 1 pp)
+VERDICT (decision rule as written): Effect
+Extra spec, covariate-adjusted OLS (not primary; same N = 42613): 7.606 pp, 95% CI [6.952, 8.260], p = 5.19e-115
+Extra spec, logit average marginal effect (same N): 7.659 pp, p(coef) = 1.19e-109
+
+--- Womens E-Mail vs No E-Mail ---
+N per arm: Womens E-Mail n = 21387, No E-Mail n = 21306
+Raw visit rate: e-mail arm 0.15140, No E-Mail 0.10617; raw difference 0.04523 (4.523 pp)
+Model check (OLS visit~treat, HC1; N = 42693): estimate 0.04523, SE 0.00323  -> matches raw difference: True
+Primary estimate: 4.523 pp, SE 0.323 pp, 95% CI [3.889, 5.157] pp
+p (unadjusted, two-sided) = 1.93e-44; Holm-adjusted p (over the 2 primary comparisons) = 1.93e-44
+Rule check: Effect = True (Holm p < 0.05 and estimate > 0); No meaningful effect = False (CI upper bound 5.157 pp < 1 pp)
+VERDICT (decision rule as written): Effect
+Extra spec, covariate-adjusted OLS (not primary; same N = 42693): 4.541 pp, 95% CI [3.915, 5.166], p = 6.13e-46
+Extra spec, logit average marginal effect (same N): 4.523 pp, p(coef) = 7.8e-44

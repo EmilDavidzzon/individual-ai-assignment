@@ -1,0 +1,10 @@
+variable,test,statistic,df,p_value
+recency,one-way ANOVA F,0.27038914934744784,2,0.7630833552417505
+history,one-way ANOVA F,0.35948719674557367,2,0.6980355980623004
+mens,chi-square independence,0.7959944587977452,2,0.6716638885721589
+womens,chi-square independence,0.6325216388374403,2,0.7288693221012423
+newbie,chi-square independence,0.13686799114871678,2,0.9338550966386445
+zip_code,chi-square independence,2.8719422089251405,4,0.5794791381657298
+channel,chi-square independence,3.6324016175409097,4,0.45803390781197906
+history_segment,chi-square independence,13.153291572293611,12,0.35799799671836985
+arm sizes,chi-square goodness of fit vs equal thirds,0.20253125000000002,2,0.9036929575604196

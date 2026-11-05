@@ -1,0 +1,4 @@
+mechanism,criterion,met,basis
+A (reminder),one e-mail arm meets Effect while the other meets No meaningful effect,False,Mens verdict = Effect; Womens verdict = Effect
+B (relevance),interaction not significant and CI excludes differences larger than 1 pp; or significant negative interaction,False,"mens: est 1.10 pp, CI [-0.23, 2.42], p 0.1; womens: est 6.20 pp, CI [4.95, 7.46], p 2.8e-22"
+C (no net effect),either primary comparison meets Effect,True,Mens verdict = Effect; Womens verdict = Effect

@@ -1,0 +1,46 @@
+EXPLORATORY SUBGROUP ANALYSES (not planned as confirmatory; no verdicts; multiple comparisons: 10 omnibus tests).
+Outcome: visit. Per-subgroup effect = difference in means e-mail arm vs No E-Mail within the subgroup, unpooled 95% CI.
+Omnibus test = Wald test that all treat x subgroup interaction terms are zero (OLS, HC1).
+
+Mens E-Mail x recency_bin: Wald chi2(3) = 3.48, p = 0.324 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42613
+               1-3: N = 7469 vs 7438; visit 0.2228 vs 0.1378; effect 8.50 pp, 95% CI [7.27, 9.72]
+             10-12: N = 4477 vs 4403; visit 0.1494 vs 0.0790; effect 7.04 pp, 95% CI [5.73, 8.35]
+               4-6: N = 4673 vs 4766; visit 0.1813 vs 0.1057; effect 7.55 pp, 95% CI [6.14, 8.96]
+               7-9: N = 4688 vs 4699; visit 0.1523 vs 0.0819; effect 7.04 pp, 95% CI [5.74, 8.33]
+Mens E-Mail x history_bin: Wald chi2(2) = 7.31, p = 0.0259 (Holm over the 10 exploratory omnibus tests: 0.259); sample N = 42613
+      $200-$499.99: N = 6187 vs 6168; visit 0.2205 vs 0.1346; effect 8.59 pp, 95% CI [7.25, 9.93]
+             <$200: N = 12415 vs 12448; visit 0.1559 vs 0.0872; effect 6.87 pp, 95% CI [6.06, 7.68]
+            >=$500: N = 2705 vs 2690; visit 0.2196 vs 0.1286; effect 9.10 pp, 95% CI [7.09, 11.11]
+Mens E-Mail x zip_code: Wald chi2(2) = 0.65, p = 0.721 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42613
+             Rural: N = 3243 vs 3139; visit 0.2270 vs 0.1536; effect 7.34 pp, 95% CI [5.42, 9.26]
+         Surburban: N = 9501 vs 9625; visit 0.1734 vs 0.0990; effect 7.43 pp, 95% CI [6.47, 8.40]
+             Urban: N = 8563 vs 8542; visit 0.1765 vs 0.0968; effect 7.96 pp, 95% CI [6.94, 8.99]
+Mens E-Mail x newbie_g: Wald chi2(1) = 0.14, p = 0.708 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42613
+               new: N = 10686 vs 10695; visit 0.1541 vs 0.0788; effect 7.53 pp, 95% CI [6.68, 8.38]
+           not new: N = 10621 vs 10611; visit 0.2116 vs 0.1337; effect 7.78 pp, 95% CI [6.77, 8.79]
+Mens E-Mail x channel: Wald chi2(2) = 0.45, p = 0.799 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42613
+      Multichannel: N = 2577 vs 2606; visit 0.2115 vs 0.1285; effect 8.29 pp, 95% CI [6.26, 10.33]
+             Phone: N = 9240 vs 9327; visit 0.1628 vs 0.0872; effect 7.56 pp, 95% CI [6.61, 8.51]
+               Web: N = 9490 vs 9373; visit 0.1944 vs 0.1189; effect 7.56 pp, 95% CI [6.53, 8.59]
+Womens E-Mail x recency_bin: Wald chi2(3) = 2.37, p = 0.499 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42693
+               1-3: N = 7486 vs 7438; visit 0.1818 vs 0.1378; effect 4.40 pp, 95% CI [3.23, 5.57]
+             10-12: N = 4521 vs 4403; visit 0.1225 vs 0.0790; effect 4.35 pp, 95% CI [3.11, 5.59]
+               4-6: N = 4753 vs 4766; visit 0.1462 vs 0.1057; effect 4.05 pp, 95% CI [2.72, 5.38]
+               7-9: N = 4627 vs 4699; visit 0.1357 vs 0.0819; effect 5.38 pp, 95% CI [4.12, 6.64]
+Womens E-Mail x history_bin: Wald chi2(2) = 4.06, p = 0.131 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42693
+      $200-$499.99: N = 6343 vs 6168; visit 0.1722 vs 0.1346; effect 3.76 pp, 95% CI [2.50, 5.02]
+             <$200: N = 12361 vs 12448; visit 0.1324 vs 0.0872; effect 4.51 pp, 95% CI [3.73, 5.29]
+            >=$500: N = 2683 vs 2690; visit 0.1901 vs 0.1286; effect 6.15 pp, 95% CI [4.20, 8.10]
+Womens E-Mail x zip_code: Wald chi2(2) = 3.63, p = 0.163 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42693
+             Rural: N = 3181 vs 3139; visit 0.1826 vs 0.1536; effect 2.91 pp, 95% CI [1.07, 4.75]
+         Surburban: N = 9650 vs 9625; visit 0.1479 vs 0.0990; effect 4.89 pp, 95% CI [3.96, 5.81]
+             Urban: N = 8556 vs 8542; visit 0.1438 vs 0.0968; effect 4.69 pp, 95% CI [3.72, 5.67]
+Womens E-Mail x newbie_g: Wald chi2(1) = 2.54, p = 0.111 (Holm over the 10 exploratory omnibus tests: 0.997); sample N = 42693
+               new: N = 10763 vs 10695; visit 0.1292 vs 0.0788; effect 5.04 pp, 95% CI [4.23, 5.86]
+           not new: N = 10624 vs 10611; visit 0.1739 vs 0.1337; effect 4.01 pp, 95% CI [3.04, 4.98]
+Womens E-Mail x channel: Wald chi2(2) = 0.06, p = 0.97 (Holm over the 10 exploratory omnibus tests: 1); sample N = 42693
+      Multichannel: N = 2579 vs 2606; visit 0.1756 vs 0.1285; effect 4.71 pp, 95% CI [2.76, 6.66]
+             Phone: N = 9454 vs 9327; visit 0.1318 vs 0.0872; effect 4.46 pp, 95% CI [3.57, 5.35]
+               Web: N = 9354 vs 9373; visit 0.1645 vs 0.1189; effect 4.57 pp, 95% CI [3.57, 5.56]
+
+Omnibus tests with p < 0.05 (unadjusted): 1 of 10; with Holm-adjusted p < 0.05: 0 of 10.
