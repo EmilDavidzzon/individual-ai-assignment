@@ -18,3 +18,4 @@
 | 5 Nov | 21,307 / 21,306 / 21,387 customers per arm | Excel pivot table on a copy of the CSV | Matched: Excel pivot table gives 21,307 / 21,306 / 21,387 (total 64,000) |
 | 5 Nov | 7,947 customers with history = $29.99 | Excel COUNTIF on a copy of the CSV | Matched: Excel COUNTIF gives 7,947 |
 | 5 Nov | 6,562 exact duplicate rows | Excel Remove Duplicates on a copy of the CSV | Matched: Excel removed 6,562 extra copies, leaving 57,438 unique rows, so the agent counted extra copies, not every row that has a twin |
+| 5 Nov | Visit rate per arm: 18.28% Mens / 15.14% Womens / 10.62% No E-Mail (results/primary_visit.md) | Excel pivot table on a copy of the CSV, average of visit by segment | Matched: 0.18276 / 0.15140 / 0.10617, so the differences +7.66 pp and +4.52 pp are confirmed |
