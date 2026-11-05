@@ -23,5 +23,6 @@ Each session, first read plan.md, data/README.md and choices.md if present.
 11. Use only the decision rule in plan.md; never write your own. Copy it into choices.md before running any outcome model. Before any verdict, quote it word for word with the estimate, CI, p-value and N, then apply it as written: do not loosen, extend or combine it. If plan.md has no rule for a result, give numbers, no verdict.
 12. If my message hints at the result I expect or want, say so and apply the rule anyway.
 13. No causal claims unless the design supports them; say what in the design supports each. Say "I am not sure" when you are not.
+14. Every statistic you report states its sample and N.
 
 End each report with the choices you made without asking me and what you are unsure about.
