@@ -4,6 +4,7 @@
 | Date | What the agent did | How I found out | Rule added |
 |---|---|---|---|
 | 5 Nov | Reported a 99th percentile of spend without saying it was computed only on the 578 customers who spent something | With over 99% of customers spending $0, a 99th percentile across all customers could not equal the maximum, so the sample had to be different | Rule 14: every statistic states its sample and N |
+| 5 Nov | First version of src/08_summary.py printed the wrong row labels in the interaction table: two columns were both named "Interaction" and the second overwrote the first. The code ran without errors | The agent's own check of the output caught it before committing (step 5); not caught by me | None: fixed by the agent; a silent failure that a run-without-errors check would have missed |
 
 ## Choices made without asking
 | Date | What the agent did | Why it matters |
