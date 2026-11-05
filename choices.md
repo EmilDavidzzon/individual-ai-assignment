@@ -13,6 +13,8 @@ Choices that plan.md does not settle. Columns: step, type (preprocessing / speci
 | src/04_secondary.py, results/secondary_outcomes.md | claude-opus-5-5 |
 | src/05_heterogeneity_confirmatory.py, results/heterogeneity_confirmatory.md | claude-opus-5-5 |
 | src/06_heterogeneity_exploratory.py, results/heterogeneity_exploratory.md, results/heterogeneity_exploratory.png | claude-opus-5-5 |
+| src/07_figures.py, results/fig_visit_by_arm.png, results/visit_rate_by_arm_ci.md, results/fig_confirmatory_interactions.png | claude-opus-5-5 |
+| src/08_summary.py, results/summary.md | claude-opus-5-5 |
 
 No subagents used so far. Seeds: only src/04_secondary.py uses randomness (bootstrap), seed 20261105 via numpy.random.default_rng; 00–03 use none.
 
@@ -80,3 +82,9 @@ No subagents used so far. Seeds: only src/04_secondary.py uses randomness (boots
 | 06 heterogeneity exploratory | specification | subgroup coding | Native levels: recency 12 values, history_segment 7 bands (for `history`), zip_code 3, newbie 2, channel 3; plus Mens E-Mail × womens and Womens E-Mail × mens | No cut points invented; history_segment is the data's own banding. Cross pairings are "other subgroups", so exploratory. | No |
 | 06 heterogeneity exploratory | inference | heterogeneity test per variable | Omnibus HC2 Wald F-test that all T × level interactions = 0, within e-mail arm + No E-Mail | One test per variable × arm instead of many pairwise level tests. | No |
 | 06 heterogeneity exploratory | inference | multiplicity | Per-level CIs unadjusted (labelled); omnibus table shows unadjusted p and Holm-adjusted p across all exploratory omnibus tests; counts at p < 0.05 for both | Holm column at the user's request. | Yes: user asked for Holm column |
+| 07 figures | inference | CI for each arm's visit rate | Normal: rate ± 1.959964 × SD/sqrt(N), sample SD; numbers written to results/visit_rate_by_arm_ci.md | Same approximation as the primary analysis; N ≈ 21,000 per arm. | No |
+| 07 figures | specification | reference lines in the interaction figure | Zero line and a dashed +1 pp line labelled as plan.md's smallest effect that matters | The 1 pp threshold comes from plan.md's rule, not from me; no other threshold drawn. | No |
+| 08 summary | specification | how summary numbers are produced | Parsed from results/*.md tables by src/08_summary.py, with each number tagged by file and script; quotes read verbatim from plan.md | AGENTS.md rule 10: no number typed by hand. | No |
+| 08 summary | specification | which tests "the heterogeneity tests below" (Against B) refers to | The two confirmatory interactions only | They are the tests about category match; plan.md marks all others exploratory. | No |
+| 08 summary | specification | Against B per e-mail or jointly | Per e-mail; summary reports that "either" and "both" readings give the same outcome here | plan.md says "the interaction" (singular). | No |
+| 08 summary | specification | wording when a mechanism line's condition fails | "condition not met", with a note that this is not evidence for the mechanism | plan.md names only results that contradict mechanisms and says the test cannot fully separate them. | No |
