@@ -31,6 +31,7 @@ Written before any outcome analysis. Applied to each primary comparison separate
 
 - Effect: Holm-adjusted p < 0.05 and the estimate is above 0.
 - No meaningful effect: the upper bound of the 95% confidence interval is below 1 percentage point.
+- Small effect: if both "Effect" and "No meaningful effect" hold, the verdict is "Small effect": a real effect, below the 1 percentage point that matters.
 - Otherwise: inconclusive.
 
 Why 1 point (set before any analysis): break-even lift for an e-mail costing about 1 cent per customer in list fatigue, if an extra visit is worth about $1.20 (3% of visits buy, $100 average order, 40% margin).
@@ -40,6 +41,7 @@ Why 1 point (set before any analysis): break-even lift for an e-mail costing abo
 - Against A: one e-mail arm meets "Effect" while the other meets "No meaningful effect".
 - Against B: in the heterogeneity tests below, the interaction is not significant and its confidence interval excludes differences larger than the smallest effect that matters.
 - Against C: either primary comparison meets "Effect".
+- "Small effect" counts as neither "Effect" nor "No meaningful effect" in this section.
 
 ## Secondary outcomes
 

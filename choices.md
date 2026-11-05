@@ -9,8 +9,20 @@ Choices that plan.md does not settle. Columns: step, type (preprocessing / speci
 | src/00_deidentify.py, data/derived/email_test.csv | claude-opus-5-5 |
 | src/01_data_report.py, results/data_report.md | claude-opus-5-5 |
 | src/02_balance.py, results/balance.md, results/balance_smd.png | claude-opus-5-5 |
+| src/03_primary_visit.py, results/primary_visit.md | claude-opus-5-5 |
 
 No subagents used so far. No randomness so far (02_balance.py uses none), so no seeds.
+
+## Decision rule (copied word for word from plan.md before any outcome model, 2026-11-05)
+
+> Written before any outcome analysis. Applied to each primary comparison separately.
+>
+> - Effect: Holm-adjusted p < 0.05 and the estimate is above 0.
+> - No meaningful effect: the upper bound of the 95% confidence interval is below 1 percentage point.
+> - Small effect: if both "Effect" and "No meaningful effect" hold, the verdict is "Small effect": a real effect, below the 1 percentage point that matters.
+> - Otherwise: inconclusive.
+>
+> Why 1 point (set before any analysis): break-even lift for an e-mail costing about 1 cent per customer in list fatigue, if an extra visit is worth about $1.20 (3% of visits buy, $100 average order, 40% margin).
 
 ## Assumptions about the data (AGENTS.md rule 3)
 
@@ -44,3 +56,9 @@ No subagents used so far. No randomness so far (02_balance.py uses none), so no 
 | 02 balance | inference | multiplicity | No adjustment; report the count of tests (72) and of p < 0.05 | plan.md's Holm adjustment covers only the two primary outcome comparisons. | No |
 | 02 balance | inference | verdict / threshold (e.g. abs(SMD) < 0.1) | Numbers only, no verdict, no threshold lines in the figure | plan.md has no balance decision rule (AGENTS.md rule 11). | Yes, after the run (2026-11-05): user chose to keep balance numbers-only, with no rule added to plan.md |
 | 02 balance | specification | figure colours | First three default categorical slots (#2a78d6, #eb6834, #1baf7a) plus distinct marker shapes | Palette validator could not be run (Node not installed); shapes give a second cue besides colour. | No |
+| 03 primary (before any outcome seen) | specification | plan.md decision rule silent when "Effect" and "No meaningful effect" both hold | Added to plan.md: "Small effect" line in Decision rule | Gap in the rule; settled before any between-arm outcome comparison (steps 00–02 compared none; 01 summarised outcomes pooled only). | Yes: user's wording, user asked for the plan.md change |
+| 03 primary (before any outcome seen) | specification | how "Small effect" counts in "Results that would contradict each mechanism" | Added to plan.md: "Small effect" counts as neither "Effect" nor "No meaningful effect" there | Same gap, settled at the same time, before any outcome was looked at; same commit as the line above. | Yes: user's wording, user asked for the plan.md change |
+| 03 primary | inference | two-sided / one-sided p; plain / multiplicity-adjusted CI for "No meaningful effect" | Two-sided p, Holm on p only; ordinary 95% CI per comparison | Literal reading of plan.md. | Yes: user picked this |
+| 03 primary | inference | SE and CI method for the difference in means | Neyman unpooled SE, sqrt(s1²/n1 + s0²/n0) with ddof = 1; normal 95% CI (±1.959964 SE); two-sided z p-value | Standard for a randomized difference in means; N ≈ 21,000 per arm so z vs t is immaterial. Welch t p and OLS with HC2 SE reported as checks. | No |
+| 03 primary | inference | rule edge cases | Conditions use strict inequalities as written (Holm p < 0.05, estimate > 0, CI upper < 0.01); estimate of exactly 0 is not "above 0" | Applies the words of the rule; no rounding before comparison. | No |
+| 03 primary | preprocessing | sample | All 64,000 rows read (`segment`, `visit` only); each comparison uses its two arms; duplicates kept | plan.md: "all customers in the arms as randomized". | No |
