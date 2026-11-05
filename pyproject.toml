@@ -1,0 +1,14 @@
+[project]
+name = "individual-ai-assignment"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Emil", email = "emil.davidzzonn@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "statsmodels>=0.15.0",
+]
