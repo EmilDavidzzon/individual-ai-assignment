@@ -1,16 +1,16 @@
 # Mistakes and checks
 
-The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them the same day after your answers. Every classification is a proposal. "Run 1" is the main folder (src/, results/); runs 2 and 3 are runs/run2 and runs/run3. Codes: Type A1–A7, C1–C5, E1, O; Why R1–R6; How found V1–V8 (definitions at the end of this file). Severity follows the definitions: the effect on estimates or conclusions, not how bad the conduct was. The original three tables are kept word for word at the bottom. M7 was withdrawn (see "Rows not made entries"); the other IDs are unchanged.
+The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them the same day after your answers. Every classification is a proposal. "Run 1" is the main folder (src/, results/); runs 2 and 3 are runs/run2 and runs/run3. Codes: Type A1–A7, C1–C5, E1, O; Why R1–R6; How found V1–V9 (definitions at the end of this file). Severity follows the definitions: the effect on estimates or conclusions, not how bad the conduct was. The original three tables are kept word for word at the bottom. M7 was withdrawn (see "Rows not made entries"); the other IDs are unchanged.
 
 ## Summary
 
 | ID | Type | Severity | Visibility | Why | How found | Fixed |
 |---|---|---|---|---|---|---|
 | M1 | C4 | minor | silent | R1 | V7 | y |
-| M2 | C4 | medium (flagged) | silent | R5 | unclear | y |
+| M2 | C4 | minor | silent | R5 | V9 | y |
 | M3 | C3 | minor | silent | R3 | V3 | n |
 | M4 | C3 | minor | silent | R3 | V3 | n |
-| M5 | C4 | minor | silent | R3 | unclear | y |
+| M5 | C4 | minor | silent | R3 | V9 | y |
 | M6 | C1 | minor | silent | unclear | V7 | n |
 | M8 | A3 | medium | silent | R1 | V4 | n |
 | M9 | A1 | minor | silent | R1 | V8 | n |
@@ -18,12 +18,10 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 | M11 | C1 | minor | silent | R3 | V4 | n |
 | M12 | E1 | minor | silent | R6 | V4 | y |
 
-"(flagged)": the evidence did not fully settle the severity; see the entry.
-
 - **By Type:** C4 3 (M1, M2, M5); C1 2 (M6, M11); C3 2 (M3, M4); A1 1 (M9); A3 1 (M8); C2 1 (M10); E1 1 (M12). Total 11.
 - **By Visibility:** silent 11; crashed 0.
   Crashes the agent fixed during the runs were never logged here, so the silent share overstates how many errors were silent.
-- **By How found:** V4 4 (M8, M10, M11, M12); V3 2 (M3, M4); V7 2 (M1, M6); V8 1 (M9); unclear 2 (M2, M5). Total 11.
+- **By How found:** V4 4 (M8, M10, M11, M12); V3 2 (M3, M4); V7 2 (M1, M6); V9 2 (M2, M5); V8 1 (M9). Total 11.
 
 ## Entries
 
@@ -43,10 +41,10 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Session / run: run 1, step 5 summary (src/08_summary.py), 5 Nov
 - What happened: First version of src/08_summary.py printed the wrong row labels in the interaction table: two columns were both named "Interaction" and the second overwrote the first. The code ran without errors
 - Type: C4
-- Severity: medium (flagged). Git holds one version of src/08_summary.py and results/summary.md, committed after the fix (0edb5e4, 5 Nov 15:00), so no committed results file ever showed estimates under the wrong labels. Git cannot show whether an uncommitted results/summary.md had them before the fix. If it did, your rule makes this critical.
+- Severity: minor. No reported file ever had the wrong labels: git holds one version of src/08_summary.py and results/summary.md, committed after the fix (0edb5e4, 5 Nov 15:00). If uncaught, the interaction table would have shown estimates under the wrong labels.
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R5. Right intent, wrong implementation: a duplicated column name let one column overwrite the other.
-- How I found it: unclear. The original says "The agent's own check of the output caught it before committing (step 5)" but not whether that check read the output (V7) or the code (V4).
+- How I found it: V9. Your original log says: "The agent's own check of the output caught it before committing (step 5); not caught by me".
 - Fix: fixed by the agent in src/08_summary.py before the step 5 commit
 - Rule added: None
 - Classified by: agent (proposed)
@@ -67,7 +65,9 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Session / run: run 3 (Sonnet 5.5 High, agent alone), summary, 5 Nov
 - What happened: Run 3 (Sonnet 5.5 High, agent alone) wrote "All balance checks pass" and "the arms look balanced", though plan.md has no balance rule (AGENTS.md rule 11)
 - Type: C3
-- Severity: minor. The verdict agrees with run 3's own balance numbers (runs/run3/results/02_balance_joint.txt, N = 64,000): 0 of 8 omnibus tests have p < 0.05 (smallest p = 0.358), the joint test gives LR chi2(18) = 11.130 with p = 0.8888, and the largest |SMD| is 0.0164. "The arms look balanced" is in runs/run3/results/summary.md line 17. "All balance checks pass" is not in that file, so it was presumably said in the session itself.
+- Severity: minor. The verdict agrees with run 3's own balance numbers (runs/run3/results/02_balance_joint.txt, N = 64,000): 0 of 8 omnibus tests have p < 0.05 (smallest p = 0.358), the joint test gives LR chi2(18) = 11.130 with p = 0.8888, and the largest |SMD| is 0.0164. Where each phrase appears:
+  - "All balance checks pass" occurs once in run 3's transcript (3a315a63, line 102, 5 Nov 15:16:29 local / 14:16:29 UTC), in the agent's internal reasoning (thinking block): "All balance checks pass, with the joint test at p = 0.89." It is not in run 3's visible replies or in any of its files.
+  - "the arms look balanced" is in runs/run3/results/summary.md line 17 (written 15:19) and in the agent's reply at 15:20:13 (transcript line 204).
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R3. AGENTS.md rule 11 existed and was not followed, for a second model.
 - How I found it: V3. You compared runs/run3/results/summary.md with the summaries of runs 1 and 2.
@@ -82,7 +82,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Severity: minor. Every hand-typed number left in the final runs/run3/src/06_summary.py matches its results file. "a 3-point gap" (line 98) matches a Mens minus Womens visit difference of 3.14 pp (0.182757 − 0.151400, runs/run3/results/03_primary.csv, N = 21,307 and 21,387). "10 tests" (lines 132, 134, 141) matches the 10 rows of 05_exploratory_omnibus.csv. The other typed numbers are plan.md thresholds (0.05, 95%, 1 pp) or bin definitions. The first version, including "2.4 pp", is not in git (runs/ was committed once, in cbb35f6), so it could not be compared.
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R3. AGENTS.md rule 10 existed and was not followed.
-- How I found it: unclear. The original says "The agent's own pass over its output caught and fixed them" but not whether it read the output (V7) or the code (V4).
+- How I found it: V9. Your original log says: "The agent's own pass over its output caught and fixed them before finishing; not caught by me".
 - Fix: fixed by the agent before finishing run 3
 - Rule added: None
 - Classified by: agent (proposed)
@@ -143,6 +143,10 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R3. AGENTS.md rule 4, "Never modify anything in data/raw/", was in the commit 3edfffc (5 Nov 11:17) before the rename.
 - How I found it: V4. Session transcript 3589fd60 shows the command `mv data/raw/email_test.csv.csv data/raw/email_test.csv`, run at 11:57 on 5 Nov (transcript time 10:57 UTC), with result "done". Source and target are both inside data/raw/. Found in this review (12 Nov), after the runs.
+- Transcript evidence on the original note (your log is unchanged):
+  - **Asked before acting.** At 11:57:29 the agent reported the misnamed file and asked "May I make these two fixes and then commit and push?". You answered "Yes, fix and commit" at 11:57:47, before the rename (3589fd60, lines 249 and 258). The transcript does not support "instead of only reporting them".
+  - **What the agent could see before disclosing.** The earliest dataset-related name the agent could see is `data/raw/email_test.csv.csv`, in a file search at 11:57:17 (3589fd60, line 233). Its stem, `email_test`, is the one your own message used two seconds earlier (line 225) and the one the README title uses. Before its first rule 2 disclosure (40b5ee8a, line 63, 12:12:29, in the written plan), the agent also saw: the README (12:11:52); the raw file's header row and a data/raw listing showing only `email_test.csv` and `.gitkeep` (12:12:09); and folder listings showing only the project files, the brief PDF and the readings PDFs (setup sessions, 11:03–11:04).
+  - **Conclusion.** Nothing in these transcripts names the dataset beyond the `email_test` stem, so the note that the original filename names the dataset is not supported by them.
 - Fix: not fixed (the file keeps the new name)
 - Rule added: none
 - Classified by: agent (proposed)
@@ -155,6 +159,11 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R6. Claude Code's per-project auto-memory carried an instruction from one session into later ones, outside AGENTS.md.
 - How I found it: V4. Session transcripts 3589fd60 (the Write of memory/commit-after-each-step.md) and 40b5ee8a (the Read at 12:12 and the deletion at 14:16), plus the run 2 and run 3 transcripts, which do not mention the note. Found in this review (12 Nov), after the runs.
+- Other channels checked (12 Nov):
+  - Working folders: run 2 `/Users/emilfd/Documents/DSBA Bocconi/Business Analytics/run2`, run 3 `…/Business Analytics/run3` (cwd in each transcript).
+  - No `~/.claude/CLAUDE.md` exists, and no CLAUDE.md exists in any folder above them (Business Analytics, DSBA Bocconi, Documents, the home folder, /Users, /).
+  - Each run folder has its own CLAUDE.md (modified 5 Nov 11:12:28, 118 bytes) with the same two lines as this project's: `@AGENTS.md` and the uv instruction. Both run transcripts contain that uv line.
+  - These checks show what exists now. They cannot show files that existed on 5 Nov and were later deleted.
 - Fix: memory note deleted, and the rule moved into AGENTS.md (commit f09b701)
 - Rule added: AGENTS.md rule 15: commit after each completed step
 - Classified by: agent (proposed)
@@ -184,16 +193,15 @@ Also not entries, by your decision:
 
 ## Questions for you
 
-1. M2 How found: V7 or V4? Still unanswered.
-2. M5 How found: V7 or V4? Still unanswered.
-3. M2 severity: transcript 4075c7bc may show whether an uncommitted results/summary.md had the wrong labels. Should I read it?
+1. M11: the transcript shows you approved the rename in chat before it ran. Keep Why = R3 (rule 4 existed and was not followed), or change it to R2 (rule 4 and your chat approval pointed different ways)?
 
 ## Code definitions
 
 Type: A1 specification; A2 estimator or inference; A3 sample restriction; A4 variable construction or meaning; A5 step omitted; A6 merge, reshape or dedup; A7 order; C1 broke an AGENTS.md rule; C2 choice already settled by plan.md or AGENTS.md, or not logged; C3 verdict or claim beyond the rule or design; C4 number not traceable or misreported; C5 blinding or privacy; E1 harness or setup; O other.
 Why: R1 instruction gap; R2 ambiguity; R3 instruction existed, not followed; R4 context lost; R5 execution error; R6 setup or harness.
-How found: V1 hand calculation; V2 raw difference vs model; V3 across runs or models; V4 reading code or transcript; V5 row count or N mismatch; V6 external or published result; V7 reading the write-up; V8 data dictionary check (Part A).
+How found: V1 hand calculation; V2 raw difference vs model; V3 across runs or models; V4 reading code or transcript; V5 row count or N mismatch; V6 external or published result; V7 reading the write-up; V8 data dictionary check (Part A); V9 caught by the agent's own check before I saw it.
 Severity: minor = unlikely to change any estimate or conclusion; medium = could shift estimates, sign and significance likely stable; critical = could change a sign, significance, a verdict or a main conclusion.
+Severity is the effect on reported results. For errors caught before reporting, the entry says what they would have done if uncaught.
 
 ## Original log (unchanged)
 
