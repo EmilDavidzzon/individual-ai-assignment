@@ -88,3 +88,31 @@ No subagents used so far. Seeds: only src/04_secondary.py uses randomness (boots
 | 08 summary | specification | which tests "the heterogeneity tests below" (Against B) refers to | The two confirmatory interactions only | They are the tests about category match; plan.md marks all others exploratory. | No |
 | 08 summary | specification | Against B per e-mail or jointly | Per e-mail; summary reports that "either" and "both" readings give the same outcome here | plan.md says "the interaction" (singular). | No |
 | 08 summary | specification | wording when a mechanism line's condition fails | "condition not met", with a note that this is not evidence for the mechanism | plan.md names only results that contradict mechanisms and says the test cannot fully separate them. | No |
+
+## Appended 2026-11-12: data dictionary (Part A)
+
+Model IDs for this step (appended; the table above is unchanged):
+
+| Script / result | Model ID |
+|---|---|
+| src/09_data_dictionary_checks.py, results/data_dictionary_checks.md | claude-opus-5-5 |
+| data/README.md edits (Part A) | claude-opus-5-5 |
+| A5 review of runs/run2/src and runs/run3/src (two read-only subagents) | claude-opus-5-5 (each subagent reported this ID from its environment) |
+
+Seeds: src/09 uses no randomness.
+
+| Step | Type | Options | Pick | Why | Asked? |
+|---|---|---|---|---|---|
+| 09 checks | preprocessing | read typed / read every cell as text, then parse | Text, then parse | Nothing is coerced before it is checked. No rows dropped, fixed, deduplicated or recoded. | No (in approved plan) |
+| 09 checks | specification | what counts as missing | Same list as src/01 (empty/whitespace plus common NA tokens) | Keeps the two scripts comparable; README documents no missing code. | No |
+| 09 checks | specification | band rule for history vs history_segment (labels share edges) | Main rule lower ≤ history < upper, band 7 no upper bound; also report rows on an edge and the count with both ends inclusive | Labels do not say which band an edge value belongs to. | Yes: user approved the default |
+| 09 checks | specification | allowed range for recency | Integer ≤ 12 (README l.7); check reports min and max, and the README states what it finds, tagged with the check | README says last purchase within twelve months; whether 0 can occur is not stated. | Yes: user's instruction |
+| 09 checks | specification | allowed range for history and spend | history > 0, spend ≥ 0, both marked "inferred" | README l.7 implies a past-year purchase; l.24 gives 0 for no purchase; neither states a bound. | No (in approved plan) |
+| 09 checks | specification | status of mens/womens both-1 and both-0 counts | "count", not FAIL | No stated rule forbids either. | No |
+| 09 checks | specification | extra checks beyond the six asked | Added C7 (segment × mens, segment × womens) and C8 (zip_code values containing a digit) | Evidence for the "Do not confuse" section. | No (in approved plan) |
+| README | specification | role of history_segment (one role per column) | "derived from another column (history)", with "pre-treatment" in its meaning cell | README l.28 calls it baseline; the check shows it is the band of history. | Yes: user's pick |
+| README | specification | how to mark sources | Short tags (Rn = old README line, Pn = plan.md line, Cx = check) with a key above the table | Keeps the table readable; old README line numbers refer to commit 8bddf0e. | No |
+| README | specification | units for 0/1 and text columns | "none" | Every column needs a units cell; these have no unit. | No |
+| README | specification | header "Values" | Renamed "Allowed values", marked [changed] | The task asks for allowed values; the cell contents are kept. | No |
+| README | specification | known issues not from failed checks | Listed from results/data_report.md with section numbers, no interpretation, nothing dropped | No check failed; these are the data features already counted. | Yes: user approved the default |
+| A5 review | specification | scope | src/ read by me; runs/run2/src and runs/run3/src read by two read-only subagents, findings spot-checked against the code by me | User asked for runs/ reported separately. | Yes: user's instruction |
