@@ -16,22 +16,22 @@ Customers who had last purchased within the previous twelve months were randomly
 
 ## Columns
 
-Source key: `Rn` = line n of this README before this edit (commit 8bddf0e); `Pn` = line n of plan.md; `Cx` = check Cx in `results/data_dictionary_checks.md` (made by `src/09_data_dictionary_checks.py`); `inferred` = my reading, not stated anywhere. Missing codes: the README documents none (R34); the column gives what the check found. The header "Values" became "Allowed values" [changed].
+Source key: `Rn` = line n of this README before this edit (commit 8bddf0e); `Pn` = line n of plan.md; `Cx` = check Cx in `results/data_dictionary_checks.md` (made by `src/09_data_dictionary_checks.py`); `inferred` = my reading, not stated anywhere; `role words mine` = R28–R30 group the columns, the role wording is mine. Missing codes: the README documents none (R34); the column gives what the check found. The header "Values" became "Allowed values" [changed].
 
 | Column | Meaning | Type | Units | Allowed values | Missing codes | Role |
 |---|---|---|---|---|---|---|
-| recency | Months since last purchase | integer [added] R13 | months | integer; ≤ 12 [added] R7; min 1, max 12 found [added] C6 | none found [added] C6 | pre-treatment covariate [added] R28 |
+| recency | Months since last purchase | integer [added] R13 | months | integer; ≤ 12 [added] R7; min 1, max 12 found [added] C6 | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
 | history_segment | Past-year spend, banded; pre-treatment [changed] R28 | text label [added] R14 | dollar bands | text labels from `1) $0 - $100` to `7) $1,000 +`; some labels contain commas inside quotes; 7 labels numbered 1–7, each band's upper edge = next band's lower edge [added] C4 | none found [added] C6 | derived from another column (history) [added] C4 |
-| history | Past-year spend | decimal [added] R15 | US dollars | decimal; > 0 [added] inferred from R7 | none found [added] C6 | pre-treatment covariate [added] R28 |
-| mens | Bought men's merchandise in the past year | integer 0/1 [added] R16 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28 |
-| womens | Bought women's merchandise in the past year | integer 0/1 [added] R17 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28 |
-| zip_code | Type of area the customer lives in | text category [added] R18 | none [added] | `Urban`, `Surburban` (spelled this way in the data), `Rural` | none found [added] C6 | pre-treatment covariate [added] R28 |
-| newbie | New customer in the past twelve months | integer 0/1 [added] R19 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28 |
-| channel | Channels the customer bought from in the past year | text category [added] R20 | none [added] | `Phone`, `Web`, `Multichannel` | none found [added] C6 | pre-treatment covariate [added] R28 |
-| segment | E-mail the customer was randomly assigned | text category [added] R21 | none [added] | `Mens E-Mail`, `Womens E-Mail`, `No E-Mail` | none found [added] C6 | treatment assignment [added] R29 |
-| visit | Visited the website in the two weeks after the e-mail | integer 0/1 [added] R22 | none [added] | 1 = yes, 0 = no | none found [added] C6 | outcome [added] R30 |
-| conversion | Bought something in the two weeks after the e-mail | integer 0/1 [added] R23 | none [added] | 1 = yes, 0 = no | none found [added] C6 | outcome [added] R30 |
-| spend | Amount spent in the two weeks after the e-mail | decimal [added] R24 | US dollars | decimal, 0 if no purchase; ≥ 0 [added] inferred from R24 | none found [added] C6 | outcome [added] R30 |
+| history | Past-year spend | decimal [added] R15 | US dollars | decimal; > 0 [added] inferred from R7; checked C6 | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| mens | Bought men's merchandise in the past year | integer 0/1 [added] R16 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| womens | Bought women's merchandise in the past year | integer 0/1 [added] R17 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| zip_code | Type of area the customer lives in | text category [added] R18 | none [added] | `Urban`, `Surburban` (spelled this way in the data), `Rural` | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| newbie | New customer in the past twelve months | integer 0/1 [added] R19 | none [added] | 1 = yes, 0 = no | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| channel | Channels the customer bought from in the past year | text category [added] R20 | none [added] | `Phone`, `Web`, `Multichannel` | none found [added] C6 | pre-treatment covariate [added] R28, role words mine |
+| segment | E-mail the customer was randomly assigned | text category [added] R21 | none [added] | `Mens E-Mail`, `Womens E-Mail`, `No E-Mail` | none found [added] C6 | treatment assignment [added] R29, role words mine |
+| visit | Visited the website in the two weeks after the e-mail | integer 0/1 [added] R22 | none [added] | 1 = yes, 0 = no | none found [added] C6 | outcome [added] R30, role words mine |
+| conversion | Bought something in the two weeks after the e-mail | integer 0/1 [added] R23 | none [added] | 1 = yes, 0 = no | none found [added] C6 | outcome [added] R30, role words mine |
+| spend | Amount spent in the two weeks after the e-mail | decimal [added] R24 | US dollars | decimal, 0 if no purchase; ≥ 0 [added] inferred from R24; checked C6 | none found [added] C6 | outcome [added] R30, role words mine |
 
 No column is a unit identifier (R3).
 
