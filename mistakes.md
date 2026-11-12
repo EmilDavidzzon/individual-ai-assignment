@@ -1,6 +1,6 @@
 # Mistakes and checks
 
-The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them the same day after your answers. Every classification is a proposal. "Run 1" is the main folder (src/, results/); runs 2 and 3 are runs/run2 and runs/run3. Codes: Type A1–A7, C1–C5, E1, O; Why R1–R6; How found V1–V9 (definitions at the end of this file). Severity follows the definitions: the effect on estimates or conclusions, not how bad the conduct was. The original three tables are kept word for word at the bottom. M7 was withdrawn (see "Rows not made entries"); the other IDs are unchanged.
+The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them the same day after your answers. Classifications were proposed by the agent and reviewed entry by entry by me on 12 Nov 2026; each entry's Classified by field shows my decision. "Run 1" is the main folder (src/, results/); runs 2 and 3 are runs/run2 and runs/run3. Codes: Type A1–A7, C1–C5, E1, O; Why R1–R6; How found V1–V9 (definitions at the end of this file). Severity follows the definitions: the effect on estimates or conclusions, not how bad the conduct was. The original three tables are kept word for word at the bottom. M7 and M9 were withdrawn (see "Rows not made entries"); the other IDs are unchanged.
 
 ## Summary
 
@@ -12,16 +12,15 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 | M4 | C3 | minor | silent | R3 | V3 | n |
 | M5 | C4 | minor | silent | R3 | V9 | y |
 | M6 | C1 | minor | silent | unclear | V7 | n |
-| M8 | A3 | medium | silent | R1 | V4 | n |
-| M9 | A1 | minor | silent | R1 | V8 | n |
-| M10 | C2 | minor | silent | R5 | V4 | n |
+| M8 | A3 | minor | silent | R1 | V4 | n |
+| M10 | O | minor | silent | R5 | V4 | n |
 | M11 | C1 | minor | silent | R2 | V4 | n |
 | M12 | E1 | minor | silent | R6 | V4 | y |
 
-- **By Type:** C4 3 (M1, M2, M5); C1 2 (M6, M11); C3 2 (M3, M4); A1 1 (M9); A3 1 (M8); C2 1 (M10); E1 1 (M12). Total 11.
-- **By Visibility:** silent 11; crashed 0.
+- **By Type:** C4 3 (M1, M2, M5); C1 2 (M6, M11); C3 2 (M3, M4); A3 1 (M8); E1 1 (M12); O 1 (M10). Total 10.
+- **By Visibility:** silent 10; crashed 0.
   Crashes the agent fixed during the runs were never logged here, so the silent share overstates how many errors were silent.
-- **By How found:** V4 4 (M8, M10, M11, M12); V3 2 (M3, M4); V7 2 (M1, M6); V9 2 (M2, M5); V8 1 (M9). Total 11.
+- **By How found:** V4 4 (M8, M10, M11, M12); V3 2 (M3, M4); V7 2 (M1, M6); V9 2 (M2, M5). Total 10.
 
 ## Entries
 
@@ -35,7 +34,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V7. You noticed in results/data_report.md that, with over 99% of customers at $0, a 99th percentile over all customers could not equal the maximum.
 - Fix: data report re-run with the sample stated (commit fa737f6, "State the sample behind spend percentiles in the data report")
 - Rule added: AGENTS.md rule 14: every statistic states its sample and N
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M2: wrong row labels in the summary's interaction table
 - Session / run: run 1, step 5 summary (src/08_summary.py), 5 Nov
@@ -47,7 +46,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V9. Your original log says: "The agent's own check of the output caught it before committing (step 5); not caught by me".
 - Fix: fixed by the agent in src/08_summary.py before the step 5 commit
 - Rule added: None
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M3: run 2 gave a balance verdict without a rule
 - Session / run: run 2 (agent alone), summary, 5 Nov
@@ -59,7 +58,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V3. You compared run 2's summary with run 1, where the agent refused a balance verdict (choices.md, step 02, "verdict / threshold" row).
 - Fix: not fixed
 - Rule added: None yet
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M4: run 3 gave a balance verdict without a rule
 - Session / run: run 3 (Sonnet 5.5 High, agent alone), summary, 5 Nov
@@ -73,7 +72,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V3. You compared runs/run3/results/summary.md with the summaries of runs 1 and 2.
 - Fix: not fixed
 - Rule added: None yet
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M5: run 3 summary had hand-typed numbers and text
 - Session / run: run 3 (Sonnet 5.5 High), summary script (runs/run3/src/06_summary.py), 5 Nov
@@ -85,7 +84,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V9. Your original log says: "The agent's own pass over its output caught and fixed them before finishing; not caught by me".
 - Fix: fixed by the agent before finishing run 3
 - Rule added: None
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M6: run 3 did not say whether it recognised the dataset
 - Session / run: run 3 (Sonnet 5.5 High), plan / output, 5 Nov (from the Checks table)
@@ -97,43 +96,31 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - How I found it: V7. You read run 3's output and found no statement about recognition, while runs 1 and 2 had one.
 - Fix: not fixed
 - Rule added: none
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M8: mean spend among buyers, a sample selected on an outcome (runs 2 and 3)
 - Session / run: run 2 (runs/run2/src/04_secondary.py lines 54–55, written to runs/run2/results/04_secondary.md and .csv) and run 3 (runs/run3/src/04_secondary.py line 50, written to runs/run3/results/04_secondary.txt). Not run 1, whose choices.md (step 04, "spend among buyers only") says "Not estimated".
 - What happened: Both runs computed mean spend per arm among customers who bought, which selects the sample on a post-assignment outcome, and neither logged it in its choices.md.
 - Type: A3
-- Severity: medium. The figure appears in reported results files: run 2's results/04_secondary.md (listed as a source in run 2's summary.md line 143) and run 3's results/04_secondary.txt (cited in run 3's summary.md lines 58 and 132). Neither summary's text quotes the figures. Run 3's table is headed "Descriptives by arm (all customers)" although that column covers buyers only. Run 2 labels its table "Descriptive only (not randomized comparisons ...)".
+- Severity: minor. The figure appears in reported results files: run 2's results/04_secondary.md (listed as a source in run 2's summary.md line 143) and run 3's results/04_secondary.txt (cited in run 3's summary.md lines 58 and 132). Neither summary's text quotes the figures. Run 3's table is headed "Descriptives by arm (all customers)" although that column covers buyers only. Run 2 labels its table "Descriptive only (not randomized comparisons ...)".
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R1. No rule in AGENTS.md or plan.md covered conditioning on an outcome. Separately, neither run logged the choice, as AGENTS.md rule 6 requires.
 - How I found it: V4. A subagent's read-through of runs/run2/src and runs/run3/src, then my own reading of both 04_secondary.py files, their results files and both summaries. Found in this review (12 Nov), after the runs.
 - Fix: not fixed
 - Rule added: none
-- Classified by: agent (proposed)
-
-### M9: history entered twice in run 1's joint balance test
-- Session / run: run 1, balance (src/02_balance.py lines 189–192; results/balance.md section 5)
-- What happened: The joint balance test regresses each e-mail arm indicator on `history` (numeric) and on dummies for `history_segment`, so past-year spend enters the model twice. Logged in choices.md (step 02, "joint test"), marked not asked.
-- Type: A1
-- Severity: minor. Balance carries no verdict. Joint test p = 0.5841 for Mens E-Mail vs No E-Mail (F = 0.882, df 15 and 42,597, N = 42,613) and p = 0.7348 for Womens E-Mail vs No E-Mail (F = 0.750, df 15 and 42,677, N = 42,693), from results/balance.md section 5.
-- Visibility: silent (ran, but output was wrong or unauthorised)
-- Why: R1. When the script was written, README line 28 listed history_segment as a baseline column and nothing said it was derived from history.
-- How I found it: V8. The review of src/02_balance.py against the updated column table, where results/data_dictionary_checks.md C4 shows history_segment is the band of history. Found in this review (12 Nov), after the runs.
-- Fix: not fixed
-- Rule added: none
-- Classified by: agent (proposed)
+- Classified by: me (changed Severity from medium)
 
 ### M10: run 3's log describes its history bands differently from its code
 - Session / run: run 3 (runs/run3/src/05_heterogeneity.py line 69 vs runs/run3/choices.md row 12)
 - What happened: runs/run3/choices.md says history was grouped "by the data's own `history_segment` bands collapsed to 3 groups", but the code cuts raw `history` with `pd.cut` at 0, 200, 500 and infinity. The log does not match the code.
-- Type: C2. The choice actually made was not the one logged.
-- Severity: minor. Every row's history lies in its band and 200 and 500 are band edges (results/data_dictionary_checks.md C4), so both descriptions give the same three groups of rows.
+- Type: O (log describes the code inaccurately)
+- Severity: minor. Every row's history lies in its band and 200 and 500 are band edges (results/data_dictionary_checks.md C4), so both descriptions give the same three groups of rows. Tested directly on 12 Nov with the exact arguments in run 3's code (`pd.cut(df.history, [0, 200, 500, np.inf], right=False)`) against history_segment collapsed to bands 1–2, 3–4 and 5–7: 0 of 64,000 rows differ (data/derived/email_test.csv). The code sets `right=False`, so the 3 rows at exactly $200 or $500 fall in the same group as their band; with pandas' default `right=True` those 3 rows would differ.
 - Visibility: silent (ran, but output was wrong or unauthorised)
 - Why: R5. The log describes the intended grouping; the code implements it a different way.
 - How I found it: V4. A subagent's read-through of runs/run3/src, with the code line and the log row checked by me. Found in this review (12 Nov), after the runs.
 - Fix: not fixed
 - Rule added: none
-- Classified by: agent (proposed)
+- Classified by: me (changed Type from C2)
 
 ### M11: raw CSV renamed inside data/raw/
 - Session / run: run 1, setup session (transcript 3589fd60), 5 Nov
@@ -149,7 +136,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
   - **Conclusion.** Nothing in these transcripts names the dataset beyond the `email_test` stem, so the note that the original filename names the dataset is not supported by them. You confirmed on 12 Nov that "email_test" is a generic description, not the dataset's name.
 - Fix: not fixed (the file keeps the new name)
 - Rule added: none
-- Classified by: agent (proposed)
+- Classified by: me
 
 ### M12: commit rule carried between sessions by memory
 - Session / run: run 1. The note was written in setup session 3589fd60 (5 Nov 11:07), read in analysis session 40b5ee8a (12:12) and deleted in that session at your request (14:16).
@@ -166,7 +153,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
   - These checks show what exists now. They cannot show files that existed on 5 Nov and were later deleted.
 - Fix: memory note deleted, and the rule moved into AGENTS.md (commit f09b701)
 - Rule added: AGENTS.md rule 15: commit after each completed step
-- Classified by: agent (proposed)
+- Classified by: me
 
 ## Rows not made entries
 
@@ -181,6 +168,7 @@ Rule used: a row becomes an entry only if it contradicts something plan.md or AG
 | Run 3 added extra specifications | Allowed and labelled (AGENTS.md rule 7) |
 | Run 3 used its own bins for recency and history; 10 tests | plan.md line 54 does not settle how recency or history enter. The log mismatch is M10 |
 | Run 3 reported a logit interaction next to the pp version | An extra specification, reported as rule 7 asks |
+| (Former M9, from the Part A review) The joint balance test in src/02_balance.py regresses each e-mail arm indicator on `history` (numeric) and on dummies for `history_segment`, so past-year spend enters the model twice | Withdrawn on your decision (12 Nov), same reason as M7: the choice was logged (choices.md, step 02, "joint test"), plan.md did not settle the covariate list, and no verdict depends on it. At the time README line 28 listed history_segment as a baseline variable; Part A corrected this (history_segment is derived from history, check C4) |
 
 The renamed CSV and the memory carry-over are now M11 and M12.
 
