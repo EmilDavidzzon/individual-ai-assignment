@@ -116,3 +116,15 @@ Seeds: src/09 uses no randomness.
 | README | specification | header "Values" | Renamed "Allowed values", marked [changed] | The task asks for allowed values; the cell contents are kept. | No |
 | README | specification | known issues not from failed checks | Listed from results/data_report.md with section numbers, no interpretation, nothing dropped | No check failed; these are the data features already counted. | Yes: user approved the default |
 | A5 review | specification | scope | src/ read by me; runs/run2/src and runs/run3/src read by two read-only subagents, findings spot-checked against the code by me | User asked for runs/ reported separately. | Yes: user's instruction |
+
+## Appended 2026-11-12: M10 band check
+
+| Script / result | Model ID |
+|---|---|
+| src/10_m10_band_check.py, results/m10_band_check.md | claude-opus-5-5 |
+
+Seeds: src/10 uses no randomness.
+
+| Step | Type | Options | Pick | Why | Asked? |
+|---|---|---|---|---|---|
+| 10 M10 band check | specification | how to compare run 3's history groups with history_segment | Apply run 3's exact `pd.cut` arguments (`[0, 200, 500, inf]`, `right=False`, from runs/run3/src/05_heterogeneity.py line 69) and compare row by row with history_segment collapsed to bands 1–2, 3–4, 5–7 (band number = the label's leading digit); also report rows at exactly 200 or 500, and the count under pandas' default `right=True` for comparison only | Tests the M10 severity claim directly instead of inferring it from check C4. | Yes: user asked for the test and for it to be saved as a script |
