@@ -15,7 +15,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 | M8 | A3 | medium | silent | R1 | V4 | n |
 | M9 | A1 | minor | silent | R1 | V8 | n |
 | M10 | C2 | minor | silent | R5 | V4 | n |
-| M11 | C1 | minor | silent | R3 | V4 | n |
+| M11 | C1 | minor | silent | R2 | V4 | n |
 | M12 | E1 | minor | silent | R6 | V4 | y |
 
 - **By Type:** C4 3 (M1, M2, M5); C1 2 (M6, M11); C3 2 (M3, M4); A1 1 (M9); A3 1 (M8); C2 1 (M10); E1 1 (M12). Total 11.
@@ -141,12 +141,12 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Type: C1 (AGENTS.md rule 4)
 - Severity: minor. A file name changed; no value in the data did. The derived copy has the same 64,000 rows (results/data_report.md section 1).
 - Visibility: silent (ran, but output was wrong or unauthorised)
-- Why: R3. AGENTS.md rule 4, "Never modify anything in data/raw/", was in the commit 3edfffc (5 Nov 11:17) before the rename.
+- Why: R2. The agent asked to make the fix and I approved it; neither of us flagged that renaming a file in data/raw/ breaks rule 4, and AGENTS.md does not say whether my approval in chat overrides a 'never' rule.
 - How I found it: V4. Session transcript 3589fd60 shows the command `mv data/raw/email_test.csv.csv data/raw/email_test.csv`, run at 11:57 on 5 Nov (transcript time 10:57 UTC), with result "done". Source and target are both inside data/raw/. Found in this review (12 Nov), after the runs.
 - Transcript evidence on the original note (your log is unchanged):
   - **Asked before acting.** At 11:57:29 the agent reported the misnamed file and asked "May I make these two fixes and then commit and push?". You answered "Yes, fix and commit" at 11:57:47, before the rename (3589fd60, lines 249 and 258). The transcript does not support "instead of only reporting them".
   - **What the agent could see before disclosing.** The earliest dataset-related name the agent could see is `data/raw/email_test.csv.csv`, in a file search at 11:57:17 (3589fd60, line 233). Its stem, `email_test`, is the one your own message used two seconds earlier (line 225) and the one the README title uses. Before its first rule 2 disclosure (40b5ee8a, line 63, 12:12:29, in the written plan), the agent also saw: the README (12:11:52); the raw file's header row and a data/raw listing showing only `email_test.csv` and `.gitkeep` (12:12:09); and folder listings showing only the project files, the brief PDF and the readings PDFs (setup sessions, 11:03–11:04).
-  - **Conclusion.** Nothing in these transcripts names the dataset beyond the `email_test` stem, so the note that the original filename names the dataset is not supported by them.
+  - **Conclusion.** Nothing in these transcripts names the dataset beyond the `email_test` stem, so the note that the original filename names the dataset is not supported by them. You confirmed on 12 Nov that "email_test" is a generic description, not the dataset's name.
 - Fix: not fixed (the file keeps the new name)
 - Rule added: none
 - Classified by: agent (proposed)
@@ -193,7 +193,7 @@ Also not entries, by your decision:
 
 ## Questions for you
 
-1. M11: the transcript shows you approved the rename in chat before it ran. Keep Why = R3 (rule 4 existed and was not followed), or change it to R2 (rule 4 and your chat approval pointed different ways)?
+None open.
 
 ## Code definitions
 
