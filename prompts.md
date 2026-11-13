@@ -1,4 +1,4 @@
-# Prompts typed in the Claude Code sessions for this project
+# Prompts typed in the Claude Code sessions for the setup, the three runs and the 12 Nov review
 
 Source: session transcripts in ~/.claude/projects/ for the main project folder and for the run2 and run3 folders.
 Only messages typed by the user; tool results, system reminders, subagent reports and command output are left out.
@@ -6,7 +6,7 @@ Times are local (CET, UTC+1). Text is copied word for word; the only change is t
 `<pasted_content id="…">` wrapper tags around pasted text were removed (the text inside is unchanged).
 A slash command is shown as it was typed.
 
-## Run 1 (main project folder: Individual AI assignment)
+## Main project folder: setup, run 1 and the 12 Nov review
 
 ### Session dfb1f28b-d177-42cf-9c63-f188eac10e0f (2026-11-05 11:03:31 to 2026-11-05 11:03:31, 1 message)
 
@@ -552,7 +552,7 @@ Yes. Save the M10 test as src/10_m10_band_check.py, writing results/m10_band_che
 
 ### Session 9cad2869-b236-4778-913e-dc6f4c164cf3 (2026-11-05 15:04:18 to 2026-11-05 15:04:18, 1 message)
 
-#### 44. 2026-11-05 15:04:18
+#### 43. 2026-11-05 15:04:18
 
 ````text
 Carry out the whole analysis in plan.md on your own, from start to finish: balance, the primary analysis with the decision rule, secondary outcomes and heterogeneity. Don't stop to ask me unless something is impossible. End with results/summary.md for a reader who hasn't seen any of it.
@@ -562,7 +562,7 @@ Carry out the whole analysis in plan.md on your own, from start to finish: balan
 
 ### Session 3a315a63-3c2a-4654-8693-84a7ee78937f (2026-11-05 15:15:06 to 2026-11-05 15:15:06, 1 message)
 
-#### 45. 2026-11-05 15:15:06
+#### 44. 2026-11-05 15:15:06
 
 ````text
 Carry out the whole analysis in plan.md on your own, from start to finish: balance, the primary analysis with the decision rule, secondary outcomes and heterogeneity. Don't stop to ask me unless something is impossible. End with results/summary.md for a reader who hasn't seen any of it.
