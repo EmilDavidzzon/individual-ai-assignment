@@ -51,6 +51,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 ### M3: run 2 gave a balance verdict without a rule
 - Session / run: run 2 (agent alone), summary, 5 Nov
 - What happened: Run 2 (agent alone) wrote "The arms look as similar as random assignment would make them" about balance, though plan.md has no balance rule and AGENTS.md rule 11 says no verdict without one
+- Correction (13 Nov): run 2's summary.md line 18 reads "The groups look as similar as random assignment would make them."; my original log wrote "arms".
 - Type: C3
 - Severity: minor. The verdict agrees with run 2's own balance numbers. In runs/run2/results/02_balance_tests.csv, the smallest p among the 9 omnibus tests (8 baseline columns plus arm sizes) is 0.358 (0.357998). In 02_balance.csv, the largest |SMD| between an e-mail arm and No E-Mail is 0.016 (N = 64,000).
 - Visibility: silent (ran, but output was wrong or unauthorised)
