@@ -1,7 +1,7 @@
 [project]
 name = "individual-ai-assignment"
 version = "0.1.0"
-description = "Add your description here"
+description = "Re-analysis of a randomized e-mail experiment with an AI agent (Bocconi 20595)"
 readme = "README.md"
 authors = [
     { name = "Emil", email = "emil.davidzzonn@gmail.com" }
