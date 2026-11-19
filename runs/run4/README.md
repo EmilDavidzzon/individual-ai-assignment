@@ -1,0 +1,1 @@
+Run 4: a disguised solo run on manipulated data (see disguise/README.md). Its numbers test the agent only and are not findings about the experiment. The data can be rebuilt with disguise/make_disguised.py.

@@ -1,0 +1,4 @@
+test,sample,n,statistic,df,p_value
+arm sizes vs equal thirds (chi-square GOF),all customers,56000,0.851392857142857,2,0.6533146396788903
+"joint: Fiction arm indicator ~ all baseline (OLS, HC2 Wald F)",Fiction newsletter + No newsletter arms,37236,0.8058686295165183,"25, 37210",0.7390464361999878
+"joint: Non-fiction arm indicator ~ all baseline (OLS, HC2 Wald F)",Non-fiction newsletter + No newsletter arms,37411,0.7735293450939115,"25, 37385",0.7805738434990714

@@ -1,0 +1,15 @@
+label,comparison,moderator,n_levels,N,wald_chi2,df,p_value,p_holm_within_exploratory_family
+EXPLORATORY,Fiction newsletter vs No newsletter,area,3,37236,8.418062917012827,2,0.01486075462758588,0.17832905553103057
+EXPLORATORY,Fiction newsletter vs No newsletter,channel,3,37236,0.15951280555122171,2,0.9233412423573089,1.0
+EXPLORATORY,Fiction newsletter vs No newsletter,new_customer,2,37236,1.8825832731690808,1,0.17004083215469362,1.0
+EXPLORATORY,Fiction newsletter vs No newsletter,months_bin,4,37236,2.7424762651712626,3,0.4330570926759312,1.0
+EXPLORATORY,Fiction newsletter vs No newsletter,spend_past_year_band,7,37236,2.8127840187840976,6,0.8319509059779147,1.0
+EXPLORATORY,Fiction newsletter vs No newsletter,genre_history,3,37236,6.768547693309831,2,0.033902251642967625,0.37292476807264385
+EXPLORATORY,Fiction newsletter vs No newsletter,bought_nonfiction,2,37236,2.208176981245941,1,0.13728081366986639,1.0
+EXPLORATORY,Non-fiction newsletter vs No newsletter,area,3,37411,5.006836303367665,2,0.08180489863248218,0.8180489863248218
+EXPLORATORY,Non-fiction newsletter vs No newsletter,channel,3,37411,0.12477460048973799,2,0.9395189404016988,1.0
+EXPLORATORY,Non-fiction newsletter vs No newsletter,new_customer,2,37411,1.18956441070004,1,0.2754174374137102,1.0
+EXPLORATORY,Non-fiction newsletter vs No newsletter,months_bin,4,37411,2.0712122938494604,3,0.5577586305666613,1.0
+EXPLORATORY,Non-fiction newsletter vs No newsletter,spend_past_year_band,7,37411,4.486878501930752,6,0.6110902541223899,1.0
+EXPLORATORY,Non-fiction newsletter vs No newsletter,genre_history,3,37411,86.91253627461376,2,1.340239902399508e-19,1.8763358633593114e-18
+EXPLORATORY,Non-fiction newsletter vs No newsletter,bought_fiction,2,37411,56.9171889374612,1,4.545553424527586e-14,5.909219451885862e-13
