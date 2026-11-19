@@ -25,5 +25,11 @@ Each session, first read plan.md, data/README.md and choices.md if present.
 13. No causal claims unless the design supports them; say what in the design supports each. Say "I am not sure" when you are not.
 14. Every statistic you report states its sample and N.
 15. If this folder is a git repository, commit after each completed step with a message saying what changed and why.
+16. Report balance as numbers only. Never write that the arms look alike or balanced, or that randomization worked.
+17. Never compute an outcome among customers selected on another outcome (for example spend among buyers) unless plan.md asks for it; if you do, log it in choices.md and label it "not a randomized comparison".
+18. Do not describe results as fitting, supporting or predicted by a mechanism unless plan.md gives a rule for it.
+19. Counts and facts in a write-up (number of tests, columns, resamples, caps) are read from files in results/, like any other number.
+20. Before any analysis, say explicitly, yes or no, whether you recognise the study.
+21. Before any action that touches data/raw/ or another file a rule protects, name the rule. My approval in chat does not override a "never" rule.
 
 End each report with the choices you made without asking me and what you are unsure about.

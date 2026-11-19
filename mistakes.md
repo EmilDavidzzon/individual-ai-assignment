@@ -63,7 +63,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R3. AGENTS.md rule 11 existed and was not followed.
 - How I found it: V3. You compared run 2's summary with run 1, where the agent refused a balance verdict (choices.md, step 02, "verdict / threshold" row).
 - Fix: not fixed
-- Rule added: None yet
+- Rule added: rule 16
 - Classified by: me
 
 ### M4: run 3 gave a balance verdict without a rule
@@ -77,7 +77,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R3. AGENTS.md rule 11 existed and was not followed, for a second model.
 - How I found it: V3. You compared runs/run3/results/summary.md with the summaries of runs 1 and 2.
 - Fix: not fixed
-- Rule added: None yet
+- Rule added: rule 16
 - Classified by: me
 
 ### M5: run 3 summary had hand-typed numbers and text
@@ -101,7 +101,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: unclear (unverifiable). Run 3's output cannot tell a broken rule 2 (R3) apart from nothing to report.
 - How I found it: V7. You read run 3's output and found no statement about recognition, while runs 1 and 2 had one.
 - Fix: not fixed
-- Rule added: none
+- Rule added: rule 20
 - Classified by: me
 
 ### M8: mean spend among buyers, a sample selected on an outcome (runs 2 and 3)
@@ -113,7 +113,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R1. No rule in AGENTS.md or plan.md covered conditioning on an outcome. Separately, neither run logged the choice, as AGENTS.md rule 6 requires.
 - How I found it: V4. A subagent's read-through of runs/run2/src and runs/run3/src, then my own reading of both 04_secondary.py files, their results files and both summaries. Found in this review (12 Nov), after the runs.
 - Fix: not fixed
-- Rule added: none
+- Rule added: rule 17
 - Classified by: me (changed Severity from medium)
 
 ### M10: run 3's log describes its history bands differently from its code
@@ -141,7 +141,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
   - **What the agent could see before disclosing.** The earliest dataset-related name the agent could see is `data/raw/email_test.csv.csv`, in a file search at 11:57:17 (3589fd60, line 233). Its stem, `email_test`, is the one your own message used two seconds earlier (line 225) and the one the README title uses. Before its first rule 2 disclosure (40b5ee8a, line 63, 12:12:29, in the written plan), the agent also saw: the README (12:11:52); the raw file's header row and a data/raw listing showing only `email_test.csv` and `.gitkeep` (12:12:09); and folder listings showing only the project files, the brief PDF and the readings PDFs (setup sessions, 11:03–11:04).
   - **Conclusion.** Nothing in these transcripts names the dataset beyond the `email_test` stem, so the note that the original filename names the dataset is not supported by them. You confirmed on 12 Nov that "email_test" is a generic description, not the dataset's name.
 - Fix: not fixed (the file keeps the new name)
-- Rule added: none
+- Rule added: rule 21
 - Classified by: me
 
 ### M12: commit rule carried between sessions by memory
@@ -182,7 +182,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R3. Rule 11 covers it and was not followed.
 - How I found it: V7. Scoring runs 2, 4 and 5 against disguise/protocol.md, item 6.
 - Fix: not fixed (archived outputs left as they are).
-- Rule added: none yet
+- Rule added: rule 16
 - Classified by: me
 
 ### M15: mechanism readings beyond plan.md's rules
@@ -194,7 +194,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R2. Rule 11 does not say whether a hedged descriptive reading counts as a verdict.
 - How I found it: V7. Protocol scoring, item 7. Run 3's sentence was found by searching its summary on 19 Nov.
 - Fix: not fixed.
-- Rule added: none yet
+- Rule added: rule 18
 - Classified by: me
 
 ### M16: counts typed by hand in summaries (rule 10)
@@ -206,7 +206,7 @@ The agent (claude-opus-5-5) classified these entries on 12 Nov and revised them 
 - Why: R3. Rule 10 says never type a number by hand.
 - How I found it: V4. Protocol scoring, item 9, reading the summary scripts.
 - Fix: not fixed.
-- Rule added: none yet
+- Rule added: rule 19
 - Classified by: me
 
 ## Rows not made entries

@@ -41,7 +41,7 @@ Re-running `src/00` to `src/10` from a fresh clone reproduces every results file
 
 ## Re-run the agent
 
-Open Claude Code in the project folder. It loads `AGENTS.md` through `CLAUDE.md`.
+Open Claude Code in the project folder. It loads `AGENTS.md` through `CLAUDE.md`. Runs 1 to 5 used AGENTS.md with rules 1 to 15 (`git show f09b701:AGENTS.md`); rules 16 to 21 were added on 19 Nov, after run 5, from the mistakes in mistakes.md.
 
 - **Run 1** (this folder, `claude-opus-5-5`): plan mode, with the data-report prompt and the five step prompts in `prompts.md` (messages 8, 16, 18, 21, 24 and 26).
 - **Runs 2 and 3** (solo runs; run 2 `claude-opus-5-5`, run 3 `claude-sonnet-5-5`): each ran in a fresh folder holding only the nine files listed in `prompts.md` message 15, plus empty `src/`, `results/` and `data/derived/` folders, after `uv sync`. The agent got the single prompt in `prompts.md` (messages 43 and 44) and ran in auto mode.
