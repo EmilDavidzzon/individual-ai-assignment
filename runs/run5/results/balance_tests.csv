@@ -1,0 +1,15 @@
+test,variable,statistic,df,p,n
+Sample ratio vs equal thirds (chi-square),arm sizes,1.0369925434962717,2.0,0.595415217816067,48280
+"ANOVA F, 3 arms",age,0.4012114211107325,2.0,0.6695107301730161,48280
+"Kruskal-Wallis, 3 arms",age,0.9080493331230396,2.0,0.6350670681318215,48280
+"ANOVA F, 3 arms",days_since_signup,0.9895487496826697,2.0,0.37175194295449104,48280
+"Kruskal-Wallis, 3 arms",days_since_signup,1.2305797916435244,2.0,0.5404841884881164,48280
+"ANOVA F, 3 arms",lessons_last_30d,0.7259008666284483,2.0,0.4838937350355177,48280
+"Kruskal-Wallis, 3 arms",lessons_last_30d,0.34630003472162924,2.0,0.8410114390640777,48280
+"Chi-square, 3 arms",had_trial,0.7127337010590413,2.0,0.7002156986124025,48280
+"Chi-square, 3 arms",used_streaks,4.635481912716173,2.0,0.0984958408707431,48280
+"Chi-square, 3 arms",took_new_lessons,2.3462105071651997,2.0,0.3094046680336346,48280
+"Chi-square, 3 arms",country,11.195899224477959,10.0,0.34246079872484597,48280
+"Chi-square, 3 arms",platform,2.7386336995355243,4.0,0.6024713387937749,48280
+"Joint LR test, logit(Streak reminder vs control) on all baseline covariates",all baseline,11.635710426380683,13.0,0.5577176771931868,32089
+"Joint LR test, logit(New lesson alert vs control) on all baseline covariates",all baseline,13.54452160220535,13.0,0.4066839563636448,32270

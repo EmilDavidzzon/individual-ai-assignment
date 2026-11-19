@@ -1,0 +1,15 @@
+tier,comparison,variable,n,n_interaction_terms,wald_chi2,df,p
+exploratory,Streak reminder vs No notification,took_new_lessons,32089,1,0.16574693740748775,1,0.6839196356166728
+exploratory,Streak reminder vs No notification,age_band,32089,3,0.31023145113584616,3,0.9580928748398488
+exploratory,Streak reminder vs No notification,country,32089,5,8.443314304677639,5,0.1334369868956865
+exploratory,Streak reminder vs No notification,platform,32089,2,3.622003677066007,2,0.16349026388317867
+exploratory,Streak reminder vs No notification,signup_q,32089,3,2.6239583106061137,3,0.45330481853015825
+exploratory,Streak reminder vs No notification,lessons_q,32089,3,2.7670291721661435,3,0.42895630078367797
+exploratory,Streak reminder vs No notification,had_trial,32089,1,1.5342256574944653,1,0.21547935511028157
+exploratory,New lesson alert vs No notification,used_streaks,32270,1,0.0238309782862333,1,0.8773157558400686
+exploratory,New lesson alert vs No notification,age_band,32270,3,4.229877812776536,3,0.23768752166211196
+exploratory,New lesson alert vs No notification,country,32270,5,4.69258541570105,5,0.4545365869063249
+exploratory,New lesson alert vs No notification,platform,32270,2,6.251018635431997,2,0.04391456146247894
+exploratory,New lesson alert vs No notification,signup_q,32270,3,1.5739277369733284,3,0.6653158718358085
+exploratory,New lesson alert vs No notification,lessons_q,32270,3,1.6155986234720212,3,0.6558581312940144
+exploratory,New lesson alert vs No notification,had_trial,32270,1,0.08781771645489704,1,0.7669700280411443

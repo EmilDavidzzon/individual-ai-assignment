@@ -1,0 +1,5 @@
+mechanism,criterion,inputs,met,met_under_signed_reading
+A (reminder),one notification arm meets 'Effect' while the other meets 'No meaningful effect',Streak verdict = Effect; New lesson verdict = Effect,False,
+B (relevance) - Streak reminder vs No notification x used_streaks,interaction not significant and its CI excludes differences larger than 1 pp; or significant negative interaction,"interaction = -0.0009, 95% CI [-0.0203, 0.0185], p = 0.927, N = 32089; significant = False; CI within +/-1pp = False; CI upper < 1pp = False; significant negative = False",False,False
+B (relevance) - New lesson alert vs No notification x took_new_lessons,interaction not significant and its CI excludes differences larger than 1 pp; or significant negative interaction,"interaction = 0.0832, 95% CI [0.0630, 0.1033], p = 5.83e-16, N = 32270; significant = True; CI within +/-1pp = False; CI upper < 1pp = False; significant negative = False",False,False
+C (no net effect),either primary comparison meets 'Effect',Streak verdict = Effect; New lesson verdict = Effect,True,
