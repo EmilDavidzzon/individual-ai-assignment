@@ -1,6 +1,6 @@
 # Prompts typed in the Claude Code sessions for the 5 Nov setup, the five runs and the 12 Nov review
 
-Source: session transcripts in ~/.claude/projects/ for the main project folder and for the run2 and run3 folders.
+Source: session transcripts in ~/.claude/projects/ for the main project folder and for the run2, run3, run4 and run5 folders.
 Only messages typed by the user; tool results, system reminders, subagent reports and command output are left out.
 Times are local (CET, UTC+1). Text is copied word for word; the only change is that the app's
 `<pasted_content id="…">` wrapper tags around pasted text were removed (the text inside is unchanged).
