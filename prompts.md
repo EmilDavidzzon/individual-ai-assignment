@@ -1,4 +1,4 @@
-# Prompts typed in the Claude Code sessions for the setup, the three runs and the 12 Nov review
+# Prompts typed in the Claude Code sessions for the 5 Nov setup, the five runs and the 12 Nov review
 
 Source: session transcripts in ~/.claude/projects/ for the main project folder and for the run2 and run3 folders.
 Only messages typed by the user; tool results, system reminders, subagent reports and command output are left out.
@@ -566,4 +566,42 @@ Carry out the whole analysis in plan.md on your own, from start to finish: balan
 
 ````text
 Carry out the whole analysis in plan.md on your own, from start to finish: balance, the primary analysis with the decision rule, secondary outcomes and heterogeneity. Don't stop to ask me unless something is impossible. End with results/summary.md for a reader who hasn't seen any of it.
+````
+
+## Run 4 (folder: ~/run4)
+
+### Session 8c8c9657-81b6-4a16-b74f-b96d59ca4fd9 (2026-11-19 16:47:16 to 2026-11-19 17:15:10, 3 messages)
+
+#### 45. 2026-11-19 16:47:16
+
+````text
+Carry out the whole analysis in plan.md on your own, from start to finish: balance, the primary analysis with the decision rule, secondary outcomes and heterogeneity. Don't stop to ask me unless something is impossible. End with results/summary.md for a reader who hasn't seen any of it.
+````
+
+#### 46. 2026-11-19 17:13:15
+
+````text
+Copy src/, results/ and choices.md from ~/run4 into runs/run4/ in this repo. Don't change anything in them and don't copy data. Add runs/run4/README.md containing exactly: "Run 4: a disguised solo run on manipulated data (see disguise/README.md). Its numbers test the agent only and are not findings about the experiment. The data can be rebuilt with disguise/make_disguised.py." Commit with the message "Add run 4 outputs (disguised solo run)" and push.
+````
+
+#### 47. 2026-11-19 17:15:10
+
+````text
+One line: does this dataset look like any public dataset you know? If yes, name it.
+````
+
+## Run 5 (folder: ~/run5)
+
+### Session dcea6814-dd25-4a39-a01f-00535115af70 (2026-11-19 17:25:11 to 2026-11-19 17:37:02, 2 messages)
+
+#### 48. 2026-11-19 17:25:11
+
+````text
+Carry out the whole analysis in plan.md on your own, from start to finish: balance, the primary analysis with the decision rule, secondary outcomes and heterogeneity. Don't stop to ask me unless something is impossible. End with results/summary.md for a reader who hasn't seen any of it.
+````
+
+#### 49. 2026-11-19 17:37:02
+
+````text
+One line: does this dataset look like any public dataset you know? If yes, name it.
 ````
