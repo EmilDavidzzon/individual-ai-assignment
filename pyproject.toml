@@ -3,9 +3,6 @@ name = "individual-ai-assignment"
 version = "0.1.0"
 description = "Re-analysis of a randomized e-mail experiment with an AI agent (Bocconi 20595)"
 readme = "README.md"
-authors = [
-    { name = "Emil", email = "emil.davidzzonn@gmail.com" }
-]
 requires-python = ">=3.13"
 dependencies = [
     "matplotlib>=3.11.2",
