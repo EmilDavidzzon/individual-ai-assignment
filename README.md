@@ -25,9 +25,10 @@ Read the repository in this order:
 - `runs/run5/`: archived outputs of the solo run on made-up data (see `runs/run5/README.md`). Its numbers test the agent only and are not findings about anything.
 - `disguise/`: the run 4 test: `make_disguised.py`, its templates, `protocol.md` and the answer key `key.md`.
 - `synth/`: the run 5 test: `make_synthetic.py`, its templates, `protocol.md` and the answer key `key.md`.
+- `verification/`: word-for-word copies of the check reports from the session transcripts (replication check, recognition answers, leak checks, scoring); see `verification/README.md`.
 - `data/README.md`: what each column means. `data/raw/email_test.csv` is the original data. **Never edit anything in `data/raw/`.**
 
-The session transcripts that `prompts.md` and `mistakes.md` refer to are not in this repository.
+The full session transcripts that `prompts.md` and `mistakes.md` refer to are not included in this repository, but the check reports copied from them are in `verification/`.
 
 ## Re-run the analysis
 
