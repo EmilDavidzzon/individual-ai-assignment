@@ -1,6 +1,6 @@
 # Verification records
 
-Each file holds one check: my prompt and the agent's final report, copied word for word from the Claude Code session transcript by a script. The final report is the text after the agent's last tool call; the short progress notes it wrote while working are left out. Two changes were made to the copied text: the home folder path is written as `~`, and in file 03 the name of one unrelated personal folder is replaced by `[unrelated personal project]`. The `<\pasted_content>` tags around my prompts were added by the Claude Code app when I pasted them. Times are UTC.
+Each file holds one check: my prompt and the agent's final report, copied word for word from the Claude Code session transcript by a script. The final report is the text after the agent's last tool call; the short progress notes it wrote while working are left out. Two changes were made to the copied text: the home folder path is written as `~`, and in file 03 the name of one unrelated personal folder is replaced by `[unrelated personal project]`. The `<pasted_content>` tags around my prompts were added by the Claude Code app when I pasted them. Times are UTC.
 
 | File | What was checked | Date | Session ID |
 |---|---|---|---|
