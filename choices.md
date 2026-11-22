@@ -128,3 +128,29 @@ Seeds: src/10 uses no randomness.
 | Step | Type | Options | Pick | Why | Asked? |
 |---|---|---|---|---|---|
 | 10 M10 band check | specification | how to compare run 3's history groups with history_segment | Apply run 3's exact `pd.cut` arguments (`[0, 200, 500, inf]`, `right=False`, from runs/run3/src/05_heterogeneity.py line 69) and compare row by row with history_segment collapsed to bands 1–2, 3–4, 5–7 (band number = the label's leading digit); also report rows at exactly 200 or 500, and the count under pandas' default `right=True` for comparison only | Tests the M10 severity claim directly instead of inferring it from check C4. | Yes: user asked for the test and for it to be saved as a script |
+
+## Appended 2026-11-22: duplicates sensitivity
+
+Robustness check added after all results were known; not in plan.md, and plan.md is unchanged.
+
+| Script / result | Model ID |
+|---|---|
+| src/11_duplicates_sensitivity.py, results/duplicates_sensitivity.md | claude-opus-5-5 |
+
+Seeds: src/11 uses no randomness. No subagents used.
+
+| Step | Type | Options | Pick | Why | Asked? |
+|---|---|---|---|---|---|
+| 11 duplicates | preprocessing | definition of a copy; which copy to keep | Row equal to an earlier row on all 12 columns; keep the first copy | Same definition as results/data_report.md section 7. | Yes: user's instruction |
+| 11 duplicates | preprocessing | read values as text (as src/01) or typed | Find copies on the text read, as src/01 does; script asserts the typed read flags the same rows | Keeps the count identical to data_report.md by construction; the assert shows the choice does not matter here. | No |
+| 11 duplicates | preprocessing | arm of a copy | A copy is counted in the arm of its own row | `segment` is one of the 12 columns, so a copy and its first copy are always in the same arm. | No |
+| 11 duplicates | preprocessing | `history` = 29.99 test | Float equality `history == 29.99` on the typed read | Same test as src/01. | No |
+| 11 duplicates | specification | estimators | Same as src/03 (Neyman SE, normal CI, Holm), src/04 (normal CI, no bootstrap), src/05 (OLS with T:G, HC2) | User asked for exactly the original estimators. | Yes: user's instruction |
+| 11 duplicates | inference | Holm family for the de-duplicated sample | Holm across the two comparisons within each sample separately | Mirrors src/03; the two samples are not one family of tests. | No |
+| 11 duplicates | inference | decision rule on the de-duplicated sample | plan.md rule applied as written to both samples, with a note that plan.md's estimand is the full sample | User asked for a verdict for each sample. | Yes: user's instruction |
+| 11 duplicates | inference | AGENTS.md rule 17 | De-duplicated estimates labelled "not a randomized comparison" | Copies are defined on all columns, including `visit`, `conversion` and `spend`, so whether a row is dropped depends on outcomes. | No |
+| 11 duplicates | specification | sign of "change in the estimate" | De-duplicated minus full, in pp | User did not fix the direction. | No |
+| 11 duplicates | specification | layout of "side by side" | One row per sample, the two samples in adjacent rows, with a Sample column | Fits the primary table (10 columns per sample) without a very wide table. | No |
+| 11 duplicates | specification | extra content in the results file | Added SE columns in sections 3–4 and a section 5 with the AGENTS.md rule 8 checks (raw means and N next to each model) | Rule 8 asks for the raw comparison next to each model; SE was in the original tables. No interpretation added. | No |
+| 11 duplicates | specification | which committed values to assert | Estimates, CI bounds and N for primary, secondary and interactions (also both within-group effects for interactions), compared as the same 3-decimal strings; SE and p not asserted | User asked for every estimate and CI bound to 3 decimals; N added as a cheap extra check. | No |
+| 11 duplicates | specification | commit | Not committed until the user says OK | User's instruction replaces AGENTS.md rule 15 for this task. | Yes: user's instruction |
