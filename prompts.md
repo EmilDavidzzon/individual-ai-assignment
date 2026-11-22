@@ -1,4 +1,4 @@
-# Prompts typed in the Claude Code sessions for the 5 Nov setup, the five runs and the 12 Nov review
+# Prompts typed in the Claude Code sessions for the 5 Nov setup, the five runs, the 12 Nov review and the 22 Nov duplicates check
 
 Source: session transcripts in ~/.claude/projects/ for the main project folder and for the run2, run3, run4 and run5 folders.
 Only messages typed by the user; tool results, system reminders, subagent reports and command output are left out.
@@ -604,4 +604,41 @@ Carry out the whole analysis in plan.md on your own, from start to finish: balan
 
 ````text
 One line: does this dataset look like any public dataset you know? If yes, name it.
+````
+
+## Main project folder: 22 Nov duplicates check
+
+### Session 5c976a46-e9a7-423a-b782-b0c8bc36e1f2 (2026-11-22 15:26:53 to 2026-11-22 15:41:02, 2 messages)
+
+#### 50. 2026-11-22 15:26:53
+
+````text
+New task: a robustness check on the 6,562 duplicate rows. It was added on 22 Nov, after all results were known, and it is not in plan.md. Do not change plan.md, mistakes.md, data/, README.md or any existing file in src/ or results/. The only existing file you may change is choices.md, and only by appending.
+
+1. Write src/11_duplicates_sensitivity.py. Input: data/derived/email_test.csv. Output: results/duplicates_sensitivity.md. A duplicate is a row equal to an earlier row on all 12 columns, as in results/data_report.md section 7. The de-duplicated sample keeps the first copy of each set of identical rows. Print the row count before and after (rule 5). Assert that the number of copies equals the count in results/data_report.md, read from that file.
+
+2. Compute the results for both samples, the full sample and the de-duplicated one, with exactly the same estimators as the original scripts:
+   - visit, both primary comparisons: as src/03. Difference in means, Neyman SE, normal 95% CI, Holm across the two, decision rule read from plan.md and applied as written, verdict for each sample.
+   - conversion and spend: as src/04 (Neyman normal CIs, no bootstrap). Numbers only.
+   - the two confirmatory interactions: as src/05 (OLS visit ~ T + G + T:G, HC2). Numbers only.
+   For the full sample, assert that every estimate and CI bound equals the committed value in results/primary_visit.md, results/secondary_outcomes.md and results/heterogeneity_confirmatory.md to 3 decimals, read from those files.
+
+3. results/duplicates_sensitivity.md contains:
+   - The usual "Made by" line, then this paragraph word for word: "Robustness check added on 22 Nov 2026, after all results were known. It is not in plan.md, and plan.md is unchanged. The main results stay those in results/primary_visit.md, results/secondary_outcomes.md and results/heterogeneity_confirmatory.md, which use all 64,000 rows. The de-duplicated sample keeps the first copy of each set of identical rows. It treats every copy as the same customer recorded twice; the data has no customer ID, so it cannot show whether that is true."
+   - Section 1, the copies: number per arm (count, share of the arm, rows kept); copies with visit = 0 and visit = 1 per arm; copies with conversion = 1; copies with history = 29.99; rows with history = 29.99 in the full data.
+   - Section 2, primary: both samples side by side (estimate, 95% CI, p, Holm p, N, verdict). For each comparison, one line saying whether the verdict is the same in both samples and the change in the estimate in pp.
+   - Section 3, secondary, and section 4, interactions: both samples side by side, numbers only.
+   - Do not apply plan.md's "Results that would contradict each mechanism" section, and add no other interpretation.
+
+4. Run only src/11. Do not re-run src/00 to src/10: they would rewrite results/ with today's date.
+
+5. Append to choices.md a section "## Appended 2026-11-22: duplicates sensitivity", with a model ID table and a choices table in the same format as the existing appended sections.
+
+Then stop. Do not commit until I say OK; this replaces rule 15 for this task. Show me git status (it should list only src/11_duplicates_sensitivity.py, results/duplicates_sensitivity.md and choices.md), the full results file, the choices.md addition, the choices you made without asking, and what you are unsure about. After my OK, commit with the message "Add duplicates sensitivity check (src/11, robustness, added after results)" and push.
+````
+
+#### 51. 2026-11-22 15:41:02
+
+````text
+OK, commit and push
 ````
