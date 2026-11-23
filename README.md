@@ -21,7 +21,7 @@ I built an AI agent with Claude Code and used it to re-analyse a randomized expe
 
 | Part | Where |
 |---|---|
-| The code of the agent | The agent's instructions and the code it wrote, described in the next section |
+| The code of the agent | The agent's rules and settings, the kit that sets it up on other data, and the code it wrote; see 'What the agent is' below |
 | README | This file |
 | Error analysis | `ERROR_ANALYSIS.md`, with the full log in `mistakes.md` and the check reports in `appendix/verification/` |
 | Reflection | `REFLECTION.pdf` (one page) |
@@ -45,7 +45,7 @@ The agent is Claude Code, an AI coding tool that reads files, runs Python and wr
 |---|---|
 | `AGENTS.md` | The agent's standing rules, 21 of them. Runs 1 to 5 used rules 1 to 15 (`git show f09b701:AGENTS.md`), and rules 16 to 21 were added on 19 Nov from the mistakes in `mistakes.md` |
 | `CLAUDE.md` | Makes Claude Code load `AGENTS.md` and run Python through uv |
-| `.claude/settings.json` | Blocks web search, web fetch, curl and wget, so the agent cannot look up the study with them, and blocks reading `appendix/` |
+| `.claude/settings.json` | Blocks web search, web fetch, curl and wget, so the agent cannot look up the study with them, and blocks Claude Code's file tools from reading `appendix/` |
 | `kit/` | Builds a run folder with these rules for any randomized experiment, and prints the prompt. Added on 23 Nov, after the five runs |
 
 The settings block Claude Code's web tools, curl and wget, but not a Python script reaching the internet, so the blinding rests on rule 2 and the leak checks in `appendix/verification/`.
@@ -54,7 +54,7 @@ Nothing in `appendix/` is part of the agent.
 
 For this project's data, the agent worked from these files and left these behind:
 
-- `plan.md`: the question, the estimator and the verdict rule, written before any outcome was analysed.
+- `plan.md`: the question, the estimator and the verdict rule, written before any outcome was analysed. The line on negative interactions and two readings in "Against B" were set after the primary and secondary results were known, before any interaction was estimated; `results/summary.md` section 9 says so.
 - `data/README.md`: what each column means.
 - `data/raw/email_test.csv`: the original data. **Never edit anything in `data/raw/`.**
 - `src/`: the code the agent wrote in run 1, numbered in run order. The code it wrote in the solo runs is in `appendix/runs/run2/src/` to `appendix/runs/run5/src/`.
@@ -121,6 +121,6 @@ The full session transcripts are not included in this repository, but the check 
 
 ## Use of AI
 
-The analysis was carried out by Claude Code under the rules in `AGENTS.md`, and every model behind a script is logged in `choices.md`. I also used Claude in a separate chat to help design the tests, to draft `ANALYSIS.md`, `ERROR_ANALYSIS.md` and this README, to edit the reflection, which I drafted from my own notes and revised myself, and to check all of these against the repository. The plan, the decisions and the review of every entry in `mistakes.md` are mine.
+The analysis was carried out by Claude Code under the rules in `AGENTS.md`, and every model behind a script is logged in `choices.md`. I also used Claude in a separate chat to help design the tests, to write and review the instructions for the 23 Nov session, to draft `ANALYSIS.md`, `ERROR_ANALYSIS.md` and this README, to edit the reflection, which I drafted from my own notes and revised myself, and to check all of these against the repository. The plan, the decisions and the review of every entry in `mistakes.md` are mine.
 
-On 23 Nov 2026 a Claude Code session (`claude-opus-5-5`) wrote the kit, moved the development material to `appendix/` and rewrote this README, from my instructions and with my approval of the kit's design, its test results and the list of moved paths (`appendix/prompts.md`, from message 52). It analysed no data and ran no agent. Its choices are logged in `choices.md`.
+On 23 Nov 2026 a Claude Code session (`claude-opus-5-5`) wrote the kit, moved the development material to `appendix/` and rewrote this README, from my instructions and with my approval of the kit's design, its test results and the list of moved paths (`appendix/prompts.md`, from message 52). It ran no new analysis and no agent; it only re-ran the existing scripts in `src/` to check that they still reproduce the results. Its choices are logged in `choices.md`.
