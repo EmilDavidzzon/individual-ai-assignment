@@ -1,5 +1,5 @@
 {
   "permissions": {
-    "deny": ["WebSearch", "WebFetch", "Bash(curl:*)", "Bash(wget:*)"]
+    "deny": ["WebSearch", "WebFetch", "Bash(curl:*)", "Bash(wget:*)", "Read(./appendix/**)", "Edit(./appendix/**)"]
   }
 }
