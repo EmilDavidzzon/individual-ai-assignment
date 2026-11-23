@@ -1,0 +1,166 @@
+# Spec for one randomized experiment. Copy this file, fill it in, and build the run folder with
+#   uv run python kit/new_run.py --spec <your copy> --out <folder>
+#
+# Write it BEFORE you look at any outcome. The run folder's plan.md says the decision rule was
+# "written before any outcome analysis", and that is only true if you did.
+#
+# Lines without a # in front of the field are required. Fields behind "# " are optional: delete
+# the "# " to use them. Texts go in quotes. Paths are relative to this file. An unknown or
+# misspelt field is refused.
+
+# Set to true only if chance decided who got which arm.
+randomized = false
+
+# Set to true only once the CSV holds no names, e-mail addresses, phone numbers, IDs or free text.
+personal_data_removed = false
+
+# The question for plan.md, in one or two sentences.
+question = "Does ... change ... ?"
+
+# Optional: what the agent must not do, for plan.md's "Out of scope".
+# out_of_scope = "Choosing whom to treat, and predictive models."
+
+[data]
+# The CSV: UTF-8, separated by commas, column names in the first row. --data overrides it.
+csv = "my_data.csv"
+
+# What one row is, in one word or two.
+unit = "customer"
+
+# Optional: the plural of unit. Default: unit plus "s".
+# unit_plural = "customers"
+
+# Optional: a data dictionary you already have (Markdown). It is copied as data/README.md,
+# and the [columns] tables below are then not needed.
+# dictionary = "my_dictionary.md"
+
+# Optional: one paragraph on the experiment for data/README.md (who, when, how long outcomes
+# were tracked). Not used when dictionary is given.
+# background = "Customers of an online shop were randomly assigned to ..."
+
+[treatment]
+# The column that says which arm a row was assigned to.
+column = "group"
+
+# The value of that column for the control arm, exactly as in the data.
+control = "Control"
+
+# The values for the other arms, exactly as in the data.
+arms = ["Arm A", "Arm B"]
+
+# What the treatment is, as it reads after "the effect of each".
+phrase = "marketing e-mail"
+
+# Optional: a shorter word for it, as it reads before "arm". Default: phrase.
+# short = "e-mail"
+
+[outcomes]
+# The primary outcome's column. It must hold numbers (0 and 1 for yes/no).
+primary = "visited"
+
+# What it is, as it reads after "the effect ... on".
+primary_phrase = "website visits"
+
+# Optional: what is compared, as it reads after "difference in the". Default: mean of `primary`.
+# primary_measure = "visit rate"
+
+# The other outcomes' columns. May be empty: [].
+secondary = ["bought", "spent"]
+
+# Optional: a note on a secondary outcome, shown in brackets in plan.md.
+# [outcomes.secondary_notes]
+# spent = "per customer, counting customers who spent nothing as 0"
+
+[covariates]
+# Columns measured BEFORE assignment. May be empty: []. Then plan.md has no heterogeneity section.
+columns = ["age", "age_band", "region"]
+
+# Optional: covariates computed from another covariate (an age band next to age). They stay in
+# the balance check and leave the list of exploratory subgroups.
+# derived = ["age_band"]
+
+# One table for every column named above, unless dictionary is given: what it means (with the
+# coding), its units ("none" if it has none), and optionally its allowed values.
+[columns.group]
+meaning = "Arm the customer was randomly assigned to"
+units = "none"
+# values = "`Control`, `Arm A`, `Arm B`"
+
+[columns.visited]
+meaning = "Visited the website in the week after assignment (1 = yes, 0 = no)"
+units = "none"
+
+[columns.bought]
+meaning = "Bought something in the week after assignment (1 = yes, 0 = no)"
+units = "none"
+
+[columns.spent]
+meaning = "Amount spent in the week after assignment, 0 if nothing was bought"
+units = "euros"
+
+[columns.age]
+meaning = "Age at assignment"
+units = "years"
+
+[columns.age_band]
+meaning = "Age in bands"
+units = "years"
+
+[columns.region]
+meaning = "Region the customer lives in"
+units = "none"
+
+# Optional: the decision rule. Without it, the run reports estimates and no verdicts. With it,
+# every field except units_short and opposite_effect is required.
+# [decision_rule]
+# The smallest effect that matters, as a number above 0.
+# smallest_effect = 1
+# Its units, as they read after the number, in the units of the primary outcome.
+# units = "percentage point"
+# Optional: a shorter form for the "Why 1 point" line. Default: units.
+# units_short = "point"
+# The direction that counts as an effect: "increase" or "decrease".
+# direction = "increase"
+# Why that number, decided before any analysis.
+# why = "an extra visit is worth about 1 euro and the e-mail costs about 1 cent."
+# Optional: the verdict "Opposite effect" for a significant effect in the other direction.
+# Default: true. With false, such a result is called "No meaningful effect".
+# opposite_effect = true
+
+# Optional: possible explanations, lettered A, B, C in this order. One [[mechanisms]] block each.
+# "against" is the result that would contradict it; it needs a decision rule.
+# [[mechanisms]]
+# name = "reminder"
+# text = "any e-mail reminds customers the shop exists, so both arms change visits alike."
+# against = "one arm meets \"Effect\" while the other meets \"No meaningful effect\"."
+
+# Optional: more lines for plan.md's "Results that would contradict each mechanism".
+# [contradictions]
+# notes = ["A significant negative interaction also counts against A."]
+
+# Optional: confirmatory interactions, on the primary outcome. One [[interactions]] block each.
+# Every other covariate is exploratory. The note is shown in brackets in plan.md.
+# [[interactions]]
+# arm = "Arm A"
+# covariate = "age"
+# note = "age at assignment"
+
+# Optional: if whole groups (schools, villages, stores) were randomized, the column that says
+# which group a row belongs to, and the word for such a group. Standard errors are then
+# clustered on it. The column needs a [columns] table too.
+# [cluster]
+# column = "region"
+# phrase = "region"
+
+# Optional: words that must not appear in any file of the run folder (for example the study's
+# name), as whole words in any case. The agent's rules contain ordinary words such as
+# "customers" and "emails", so do not list those.
+# [forbidden]
+# words = ["Name of the study"]
+
+# Optional: default subset. The command line overrides each field. A sample needs a seed. The
+# filter is a pandas query on covariates, the cluster column or the treatment column.
+# [subset]
+# sample = 5000
+# seed = 1
+# filter = "region == 'North'"

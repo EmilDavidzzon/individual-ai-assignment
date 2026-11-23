@@ -1,0 +1,71 @@
+# Spec for this repository's own data. Built with no subset, it gives back the root AGENTS.md,
+# plan.md, data/README.md and data file as they are now. Runs 1 to 5 had earlier versions of some
+# of these (rules 1 to 15 only, and a shorter data/README.md).
+
+randomized = true
+personal_data_removed = true
+
+question = "Does sending a marketing e-mail change customers' website visits, purchases and spending in the two weeks after it is sent? Does the effect depend on whether the e-mail's product category matches what the customer bought before?"
+out_of_scope = "Choosing which customers to target, and predictive or uplift models."
+
+[data]
+csv = "../../data/raw/email_test.csv"
+dictionary = "../../data/README.md"
+unit = "customer"
+
+[treatment]
+column = "segment"
+control = "No E-Mail"
+arms = ["Mens E-Mail", "Womens E-Mail"]
+phrase = "marketing e-mail"
+short = "e-mail"
+
+[outcomes]
+primary = "visit"
+primary_phrase = "website visits"
+primary_measure = "visit rate"
+secondary = ["conversion", "spend"]
+
+[outcomes.secondary_notes]
+spend = "per customer, counting customers who spent nothing as 0"
+
+[covariates]
+columns = ["recency", "history_segment", "history", "mens", "womens", "zip_code", "newbie", "channel"]
+derived = ["history_segment"]  # the band of history
+
+[decision_rule]
+smallest_effect = 1
+units = "percentage point"
+units_short = "point"
+direction = "increase"
+why = "break-even lift for an e-mail costing about 1 cent per customer in list fatigue, if an extra visit is worth about $1.20 (3% of visits buy, $100 average order, 40% margin)."
+# Runs 1 to 5 used a plan without the "Opposite effect" verdict line, so it is off here.
+opposite_effect = false
+
+[[mechanisms]]
+name = "reminder"
+text = "any e-mail reminds customers the store exists, so visits change by similar amounts in both e-mail arms."
+against = "one e-mail arm meets \"Effect\" while the other meets \"No meaningful effect\"."
+
+[[mechanisms]]
+name = "relevance"
+text = "an e-mail only changes behaviour when its category matches the customer's past purchases, so any effect is concentrated among customers who bought that category before."
+against = "in the heterogeneity tests below, the interaction is not significant and its confidence interval excludes differences larger than the smallest effect that matters."
+
+[[mechanisms]]
+name = "no net effect"
+text = "customers who respond would have visited or bought within the two weeks anyway, so the e-mails change little."
+against = "either primary comparison meets \"Effect\"."
+
+[contradictions]
+notes = ["A significant negative interaction (the e-mail works better on customers who did not buy that category before) also counts against B."]
+
+[[interactions]]
+arm = "Mens E-Mail"
+covariate = "mens"
+note = "past men's purchase"
+
+[[interactions]]
+arm = "Womens E-Mail"
+covariate = "womens"
+note = "past women's purchase"

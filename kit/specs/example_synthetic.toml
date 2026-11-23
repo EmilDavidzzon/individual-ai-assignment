@@ -1,0 +1,129 @@
+# Example spec: an app-notification experiment on made-up data. The data is not in this
+# repository, so give its path with --data.
+
+randomized = true
+personal_data_removed = true
+
+question = "Does sending a push notification change users' app opens, upgrades and revenue in the seven days after it is sent? Does the effect depend on whether the notification matches what the user did in the app before?"
+out_of_scope = "Choosing which users to target, and predictive or uplift models."
+
+[data]
+csv = "users.csv"
+unit = "user"
+background = "Users of a language-learning app (iOS, Android and web) who had used the app in the previous 30 days were randomly assigned, in equal thirds, to one of three arms (column `notification`). Outcomes were tracked for the seven days after the notification was sent."
+
+[treatment]
+column = "notification"
+control = "No notification"
+arms = ["Streak reminder", "New lesson alert"]
+phrase = "notification"
+
+[outcomes]
+primary = "opened_app"
+primary_phrase = "app opens"
+primary_measure = "open rate"
+secondary = ["upgraded", "revenue"]
+
+[outcomes.secondary_notes]
+revenue = "per user, counting users who paid nothing as 0"
+
+[covariates]
+columns = ["age", "country", "platform", "days_since_signup", "lessons_last_30d", "had_trial", "used_streaks", "took_new_lessons"]
+
+[columns.age]
+meaning = "User's age"
+values = "integer"
+units = "years"
+
+[columns.country]
+meaning = "Country of the account"
+values = "`Germany`, `France`, `Spain`, `Italy`, `Netherlands`, `Poland`"
+units = "none"
+
+[columns.platform]
+meaning = "Platform the user mostly uses"
+values = "`iOS`, `Android`, `Web`"
+units = "none"
+
+[columns.days_since_signup]
+meaning = "Days since the account was created"
+values = "integer"
+units = "days"
+
+[columns.lessons_last_30d]
+meaning = "Lessons completed in the 30 days before assignment"
+values = "integer"
+units = "lessons"
+
+[columns.had_trial]
+meaning = "Has had a free premium trial before"
+values = "1 = yes, 0 = no"
+units = "none"
+
+[columns.used_streaks]
+meaning = "Used the streak feature in the 30 days before assignment"
+values = "1 = yes, 0 = no"
+units = "none"
+
+[columns.took_new_lessons]
+meaning = "Started a newly released lesson in the 30 days before assignment"
+values = "1 = yes, 0 = no"
+units = "none"
+
+[columns.notification]
+meaning = "Notification the user was randomly assigned"
+values = "`Streak reminder`, `New lesson alert`, `No notification`"
+units = "none"
+
+[columns.opened_app]
+meaning = "Opened the app in the seven days after the notification"
+values = "1 = yes, 0 = no"
+units = "none"
+
+[columns.upgraded]
+meaning = "Bought a premium plan in the seven days after the notification"
+values = "1 = yes, 0 = no"
+units = "none"
+
+[columns.revenue]
+meaning = "Amount paid in the seven days after the notification"
+values = "decimal, 0 if no purchase"
+units = "euros"
+
+[decision_rule]
+smallest_effect = 1
+units = "percentage point"
+units_short = "point"
+direction = "increase"
+why = "break-even lift for a notification costing about 0.5 euro cents per user in uninstall risk, if an extra app open is worth about 50 euro cents (4% of opens lead to an upgrade, 30 euros average first payment, 40% margin)."
+
+[[mechanisms]]
+name = "reminder"
+text = "any notification reminds users the app exists, so opens change by similar amounts in both notification arms."
+against = "one notification arm meets \"Effect\" while the other meets \"No meaningful effect\"."
+
+[[mechanisms]]
+name = "relevance"
+text = "a notification only changes behaviour when it matches the user's past use of the app, so any effect is concentrated among users who used that feature before."
+against = "in the heterogeneity tests below, the interaction is not significant and its confidence interval excludes differences larger than the smallest effect that matters."
+
+[[mechanisms]]
+name = "no net effect"
+text = "users who respond would have opened the app within the seven days anyway, so the notifications change little."
+against = "either primary comparison meets \"Effect\"."
+
+[contradictions]
+notes = ["A significant negative interaction (the notification works better on users who did not use that feature before) also counts against B."]
+
+[[interactions]]
+arm = "Streak reminder"
+covariate = "used_streaks"
+note = "used the streak feature before"
+
+[[interactions]]
+arm = "New lesson alert"
+covariate = "took_new_lessons"
+note = "took new lessons before"
+
+[forbidden]
+words = ["e-mail", "email", "newsletter", "hillstrom"]
