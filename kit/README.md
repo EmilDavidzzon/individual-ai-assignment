@@ -62,12 +62,14 @@ Fields in **bold** are required. Paths are relative to the spec file.
 | | **why** | Why that number |
 | | opposite_effect | If true (the default), a significant effect in the other direction gets the verdict "Opposite effect". If false, it is called "No meaningful effect" |
 | `[[mechanisms]]` | **name**, **text** | A possible explanation. They are lettered A, B, C in order |
-| | against | The result that would contradict it |
+| | against | The result that would contradict it (see below) |
 | `[contradictions]` | **notes** | More lines for the same section of plan.md |
 | `[[interactions]]` | **arm**, **covariate**, note | A confirmatory interaction. Every other covariate is exploratory |
 | `[cluster]` | **column**, **phrase** | If whole groups were randomized: the column for the group, and the word for it, for example "school" |
 | `[forbidden]` | **words** | Words that must not appear in the run folder, whole words in any case |
 | `[subset]` | sample, seed, filter | Default subset. The command line overrides each field |
+
+An `against` line may name "Opposite effect" directly, for example: one arm meets "Effect" while the other meets "No meaningful effect" or "Opposite effect". If it does not, a harmful arm never contradicts a mechanism, because plan.md says that "Small effect" and "Opposite effect" count as neither "Effect" nor "No meaningful effect" in that section. You decide which way it counts before seeing any results, and the agent applies the line as written.
 
 `[decision_rule]` and everything below it in the table are optional. Inside an optional table, the bold fields are required. With no decision rule the agent reports estimates, confidence intervals, p-values and N, and gives no verdicts.
 

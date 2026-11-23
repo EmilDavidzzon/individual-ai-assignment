@@ -135,7 +135,11 @@ def plan_md(s, csv_name):
     if any("against" in m for m in mechanisms):
         P += ["## Results that would contradict each mechanism", ""]
         P += [f"- Against {chr(65 + i)}: {m['against']}" for i, m in enumerate(mechanisms) if "against" in m]
-        P.append('- "Small effect" counts as neither "Effect" nor "No meaningful effect" in this section.')
+        if s["decision_rule"]["opposite_effect"]:
+            P.append('- "Small effect" and "Opposite effect" count as neither "Effect" nor "No meaningful effect" '
+                     'in this section.')
+        else:
+            P.append('- "Small effect" counts as neither "Effect" nor "No meaningful effect" in this section.')
         P += [f"- {n}" for n in s.get("contradictions", {}).get("notes", [])]
         P.append("")
 

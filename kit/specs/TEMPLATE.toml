@@ -129,6 +129,10 @@ units = "none"
 
 # Optional: possible explanations, lettered A, B, C in this order. One [[mechanisms]] block each.
 # "against" is the result that would contradict it; it needs a decision rule.
+# plan.md says that "Small effect" and "Opposite effect" count as neither "Effect" nor "No meaningful
+# effect" there, so if a harmful arm should count, name "Opposite effect" in the line, for example:
+#   one arm meets \"Effect\" while the other meets \"No meaningful effect\" or \"Opposite effect\".
+# You decide which way it counts before seeing any results, and the agent applies the line as written.
 # [[mechanisms]]
 # name = "reminder"
 # text = "any e-mail reminds customers the shop exists, so both arms change visits alike."
