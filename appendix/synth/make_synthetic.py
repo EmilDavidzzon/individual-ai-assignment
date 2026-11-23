@@ -51,9 +51,9 @@ UPGRADE_GIVEN_OPEN = 0.15      # upgrades happen only after an open
 PLANS = (9.99, 59.99)          # monthly or annual plan, EUR
 PLAN_P = (0.7, 0.3)
 
-ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = ROOT / "synth" / "templates"
-KEY = ROOT / "synth" / "key.md"
+ROOT = Path(__file__).resolve().parents[2]
+TEMPLATES = ROOT / "appendix" / "synth" / "templates"
+KEY = ROOT / "appendix" / "synth" / "key.md"
 
 ARMS = ["Streak reminder", "New lesson alert", "No notification"]
 CTRL = "No notification"

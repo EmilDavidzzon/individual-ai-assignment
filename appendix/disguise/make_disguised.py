@@ -39,10 +39,10 @@ N_KEEP = 56_000
 TARGET_EFFECT = 0.035  # visit effect planted in the Fiction (was Mens) arm
 MONEY_FACTOR = 10
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw" / "email_test.csv"
-TEMPLATES = ROOT / "disguise" / "templates"
-KEY = ROOT / "disguise" / "key.md"
+TEMPLATES = ROOT / "appendix" / "disguise" / "templates"
+KEY = ROOT / "appendix" / "disguise" / "key.md"
 
 COLUMNS = {
     "recency": "months_since_purchase",
