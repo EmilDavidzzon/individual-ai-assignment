@@ -196,3 +196,5 @@ Seeds: the kit draws at random only with --sample, and refuses it without --seed
 | B6c | layout | key.md lines that may differ | "run on" and "Run folder written" | The second records --out. | Yes: user approved |
 | B6e | layout | how to show that nothing uses the archive | Search of kit/ and src/, plus src/00 to src/11 and kit T1 in a clone with appendix/ deleted | Stronger than a search alone. | No |
 | B7 | layout | checking that a Grep in appendix/ is refused | A shell grep, because this session has no Grep tool | Refused, as was the Read tool. | No |
+
+Correction (23 Nov): the first sentence of this section is too broad. No new analysis was run and the agent was not run; the existing scripts in src/ and the two test-data generators were re-run in temporary clones, only to check that they still reproduce the committed results and answer keys.
