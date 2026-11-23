@@ -642,3 +642,138 @@ Then stop. Do not commit until I say OK; this replaces rule 15 for this task. Sh
 ````text
 OK, commit and push
 ````
+
+## Main project folder: 23 Nov kit and repository layout
+
+### Session e58440e3-7dca-453b-9649-9245352fcde8 (2026-11-23 17:13:26 to 2026-11-23 17:35:09, 4 messages)
+
+#### 52. 2026-11-23 17:13:26
+
+````text
+This session does two jobs on this repo, in order, with stops where marked. Part A builds kit/, which lets anyone run my agent on any randomized experiment, or a subset of one, and get its outputs. Part B reorganises the repo for submission: the agent and the submission files stay at the root, and the material I used to develop and test the agent (runs 2 to 5, the disguised and synthetic tests, the check reports, the prompt log) moves to appendix/. This is tooling and file layout, not analysis: don't analyse any data and don't run the analysis agent anywhere.
+
+Done means: kit/ rebuilds the Hillstrom setup exactly from a spec and builds a working run folder for a different dataset; the root holds only the files listed in Part B; appendix/ holds everything else, visible to readers but used by nothing, with Claude Code told not to read it and blocked from it; the scripts in src/ still reproduce every committed result from a fresh clone; no living document has a broken path; everything is on a branch, pushed, and waiting for my OK to merge.
+
+## Ground rules for the whole session
+
+- Work on a new branch, submission-layout, made from main. Commit after each step (rule 15). Never merge into main or push to main without my OK.
+- Don't change, move or delete: data/ (rules 1 and 4), plan.md, the root AGENTS.md, CLAUDE.md and .claude/settings.json (except in step B7), anything in src/, and anything in results/ (results files are only ever written by their scripts).
+- No deletions in the repo. Move files with git mv so their history follows them. Temporary folders outside the repo are fine for the checks; delete them when done.
+- Never print values from data/raw/: counts, column names and arm labels only.
+- Log this session in choices.md as one appended section, "## Appended 2026-11-23: kit and repository layout (no analysis)", in the format of the earlier appended sections: a model ID table and a choices table. Change nothing else in choices.md.
+- Rule 6: I approve exactly one change to mistakes.md, the note line in step B4. Nothing else in it.
+- If a check fails, or something here contradicts a rule in AGENTS.md, stop and tell me. Don't work around it.
+- No em dashes in anything you write.
+
+## Part A: kit/
+
+A1. Read AGENTS.md, CLAUDE.md, .claude/settings.json, plan.md, data/README.md, disguise/make_disguised.py, synth/make_synthetic.py, both templates/ folders, and the run prompt in prompts.md message 43. The two generators already build run folders; reuse their approach by copying what helps into kit/. Don't import from them, since they are moving to appendix/.
+
+A2. Show me the design before writing anything: the files in kit/, the spec format with every field, which run-folder files are generated and which are copied, the AGENTS.md Project paragraph with its placeholders, the plan.md template, and the run prompt the kit prints when plan.md has no decision rule or no heterogeneity section. Wait for my OK.
+
+What the kit must do:
+
+- The kit uses nothing from the runs, tests or logs that will move to appendix/. At run time it reads only the spec, the data, kit/, and the root AGENTS.md and CLAUDE.md. The run prompt text lives in kit/, not in prompts.md.
+- Command: uv run python kit/new_run.py --spec <file.toml> --out <folder> [--data <csv>] [--sample N --seed S] [--filter "<pandas query>"]. --data overrides the spec's data path. Specs are TOML, read with Python's tomllib, so pyproject.toml and uv.lock don't change.
+- Spec, required: path to the CSV; what one row is (the unit); randomized = true; personal_data_removed = true; the treatment column, the control label, the arm labels and a phrase for the treatment (for example "marketing e-mail"); the primary outcome and a phrase for it; secondary outcomes (may be empty); pre-treatment covariates; the question for plan.md; the meaning and units of every column the spec names, unless the spec gives the path of an existing data dictionary to copy instead.
+- Spec, optional: a decision rule (the smallest effect that matters, its units, the direction that counts as an effect, and why that number; the why is required if a rule is given); mechanisms and the results that would contradict each; confirmatory interactions (arm and covariate); a cluster column if randomization was by group; out-of-scope text; words that must not appear in the run folder; default subset settings.
+- Refuse, with a clear message and nothing written, when: randomized or personal_data_removed is not true; a named column is missing from the data; the treatment column's values are not exactly the control plus the arms (report each unexpected value's count); a covariate is also an outcome or the treatment; the filter mentions an outcome column (it would break the randomization, as in mistake M8); an arm has fewer than 30 rows after the subset; --out exists and is not empty, is inside this repo or any git repository, or has a CLAUDE.md or AGENTS.md in any parent folder (Claude Code loads those too, which would mix rule sets, as in M12). Warn, but don't refuse, if ~/.claude/CLAUDE.md exists.
+- Write the run folder: data/raw/<file>.csv with the subset applied; AGENTS.md built from the root AGENTS.md with only the Project paragraph replaced, so the rules stay word for word the ones I use and no second copy of them can drift; CLAUDE.md copied from the root, without the appendix paragraph that step B7 adds; .claude/settings.json with the four web deny entries from the root (WebSearch, WebFetch, curl, wget) plus "model": "claude-opus-5-5" and "effortLevel": "high", and no appendix entries, since a run folder has no appendix; a neutral pyproject.toml and uv.lock, written as make_disguised.py writes them; plan.md; data/README.md, which states the subset in plain words (rows before and after, sample size, seed, filter) without naming the source; empty src/, results/ and data/derived/. Then run uv sync there. If the spec lists words that must not appear, scan every file and refuse as make_disguised.py does.
+- plan.md follows the root plan.md's sections, order and wording wherever the content is the same: Question, Design, Theory (if given), Primary analysis (difference in means with a 95% CI; Holm across the primary comparisons when there is more than one arm; standard errors clustered on the cluster column if one is given), Decision rule, the contradiction lines (if given), Secondary outcomes (no verdicts), Heterogeneity (confirmatory if given; every other covariate exploratory and labelled so), Balance, Out of scope (if given). With no decision rule in the spec, the Decision rule section says there is none and that the run reports estimates, CIs, p-values and N with no verdicts.
+- At the end, print: the rows and N per arm; the files written; the next steps (open Claude Code in the folder, check /model shows claude-opus-5-5 at high effort, auto mode, paste the prompt); and the prompt itself, which is message 43 word for word when plan.md has a decision rule and a heterogeneity section, and otherwise message 43 minus the parts plan.md lacks. Print it; don't save it in the run folder, which the agent reads. Last line: the agent's output is unchecked, and a rerun of the agent will not match exactly.
+- kit/specs/hillstrom.toml for this repo's data. kit/specs/TEMPLATE.toml with every field commented. kit/README.md for someone who has never seen the project: the three steps, every spec field, what the kit refuses and why (one line each), and the limits (individual or cluster randomization only; stratified, blocked or factorial designs need plan.md edited by hand; agent reruns vary; outputs are unchecked until someone checks them).
+
+A3. Tests. Put every output folder in a temporary folder outside the repo.
+
+- T1, Hillstrom, full data: the run folder's AGENTS.md and data/raw CSV are byte-identical to the root's; data/README.md is identical to the root's; plan.md is identical to the root plan.md, or show me the diff with a reason for each difference (no difference is acceptable in the Decision rule section); uv sync succeeds.
+- T2, sample: --sample 20000 --seed 1, twice. The CSV hashes are identical; report N per arm.
+- T3, filter: --filter "zip_code == 'Urban'". Report rows before and after and N per arm.
+- T4, refusals, each failing with its message and writing nothing: randomized = false; a column that doesn't exist; an arm label not in the data; --filter "visit == 1"; --out inside this repo.
+- T5, another dataset: in a temporary clone of the repo (never in the repo itself, because the script rewrites synth/key.md), run synth/make_synthetic.py into a temporary folder. Write kit/specs/example_synthetic.toml for that data, build a run folder from it with --data, and check that its AGENTS.md Project paragraph equals the one in synth/templates/AGENTS.md. Show me the plan.md diff against synth/templates/plan.md.
+
+A4. Stop and report: a table of T1 to T5 (pass or fail, with the evidence), hillstrom.toml, the diffs, and your design choices. Wait for my OK before Part B.
+
+## Part B: repository layout
+
+The root keeps exactly: README.md, ANALYSIS.md, ERROR_ANALYSIS.md, REFLECTION.pdf (not added yet; keep the references to it), AGENTS.md, CLAUDE.md, .claude/, plan.md, choices.md, mistakes.md, data/, src/, results/, kit/, pyproject.toml, uv.lock, .python-version, .gitignore.
+These move to appendix/: runs/, disguise/, synth/, verification/, prompts.md.
+
+B1. Inventory, read-only. List every tracked top-level item as "keep" or "move to appendix/" by the lists above, and flag anything they don't cover. Then search every tracked text file for paths that will move: file, line, old path, new path. Split the hits into living documents (README.md, ANALYSIS.md, ERROR_ANALYSIS.md and everything in kit/) and records (everything else). Stop and wait for my OK.
+
+B2. git mv everything on the move list. In appendix/disguise/make_disguised.py and appendix/synth/make_synthetic.py, change only the path constants that break (ROOT = Path(__file__).resolve().parents[1] becomes parents[2], plus anything else check B6c shows); nothing else in them.
+
+B3. Living documents. In ANALYSIS.md and ERROR_ANALYSIS.md, change path strings only, no wording. Update the paths in kit/. Rewrite README.md, keeping its facts and tables, in this order:
+1. What this is, in two or three sentences.
+2. Run the agent on your own experiment: the three steps, pointing to kit/README.md.
+3. The four required parts table.
+4. What the agent is: AGENTS.md, CLAUDE.md, .claude/settings.json and kit/. Nothing in appendix/ is part of it. Fix the web-block sentence: the settings block Claude Code's web tools, curl and wget, but not a Python script reaching the internet, so the blinding rests on rule 2 and the leak checks in appendix/verification/.
+5. Re-run the analysis: the current table, including src/11.
+6. Re-run the agent, with three notes: the model setting is a starting choice, not a lock, so check /model; your own ~/.claude settings and memory load too; agent reruns vary (Kohler et al.), so exact replication means running the scripts in src/.
+7. The appendix: what is there and why (how I developed and tested the agent), and that nothing in it is used: run folders built by the kit never contain it, and Claude Code opened at the root is told not to read it and is blocked from reading it with its file tools.
+8. Use of AI: keep it, and add this session.
+
+B4. Records keep their wording, because they describe what was true when they were written. Two exceptions. First, put this line under the title of mistakes.md: "Paths in this file are as they were when each entry was written. On 23 Nov 2026, runs/, disguise/, synth/, verification/ and prompts.md moved to appendix/; see appendix/README.md." Second, append to appendix/prompts.md a section for this session in the existing format, with every message I have typed so far, copied word for word from this session's transcript in ~/.claude/projects/.
+
+B5. Write appendix/README.md. Its first line: "Archive. Nothing in this folder is used by the agent, the kit or the scripts in src/; it shows how the agent was developed and tested." Then one line per folder or file on what it is and its role in the project, then a table of every moved path, old and new, for readers of the records.
+
+B6. Checks, from a fresh clone of this branch in a temporary folder outside the repo:
+a. Links: every relative path in backticks or in a Markdown link in the living documents and appendix/README.md exists (target: 0 broken). For the records, list the broken paths and confirm that the table in appendix/README.md covers each one.
+b. Replication, as in verification/01_replication_check.md: uv sync, then src/00 to src/11 in order. Every results file must be identical to the committed one apart from its "run on" date line. For images, say whether they differ.
+c. Generators: run appendix/disguise/make_disguised.py and appendix/synth/make_synthetic.py with --out in the temporary folder. Each key.md must equal the committed one apart from its "run on" line.
+d. Kit: T1 again, and T4's "--out inside the repo" case, from the clone.
+e. Nothing uses the archive: no code in kit/ or src/ reads a file under appendix/ or under the old paths. Mentions in comments or in output text are fine; list them.
+f. Delete the temporary folders.
+
+B7. Lock the appendix, as the last change, because it also blocks you from appendix/:
+1. Add to the deny list in the root .claude/settings.json: "Read(./appendix/**)" and "Edit(./appendix/**)". Keep the four existing entries as they are.
+2. Add this paragraph at the end of the root CLAUDE.md: "appendix/ is the archive of how this agent was developed and tested: earlier runs, test kits, check reports and prompts. It is for human readers only. Never open, list, search or use anything in it, and leave it out of every search (for example grep --exclude-dir=appendix)."
+3. Check: a Read of appendix/README.md and a Grep inside appendix/ are both refused; a Read of README.md still works; the settings file is valid JSON; kit T1 still passes, and its run folder's CLAUDE.md has no appendix paragraph.
+
+B8. Append the choices.md section, commit, and push the branch submission-layout to origin (not main). Stop and report: the root tree two levels deep, the commits on the branch, a table of the B6 and B7 checks, and anything I must do by hand. End with git status --short and git log --oneline main..HEAD. Merge into main and push it only after I say "merge".
+````
+
+#### 53. 2026-11-23 17:18:36
+
+````text
+OK, with your recommended reading of all five open points. On point 1 the contradiction was in my prompt: read the root pyproject.toml, uv.lock and .python-version. Your additions in section 7 and the secondary-outcomes case of the prompt are fine. Four changes before you build:
+
+1. Opposite effect. As written, an arm that clearly hurts the outcome (say -3 pp, CI -4 to -2) meets "No meaningful effect", because its upper bound is below the threshold. On a new experiment that label reads as "nothing happened". Add a verdict line: "Opposite effect: Holm-adjusted p < 0.05 and the estimate is below 0. When this holds, it is the verdict, in place of "No meaningful effect"." Mirror it for direction = decrease, and drop "Holm-adjusted" with one arm. Spec field opposite_effect, default true. hillstrom.toml sets it to false, with a comment that runs 1 to 5 used a plan without it, so T1 stays identical.
+
+2. Dropping an arm is a valid subset. Let the filter also name the treatment column, and run the "values are exactly the control plus the arms" check after the filter, against the spec's arms. A spec listing only Mens E-Mail with --filter "segment != 'Womens E-Mail'" then builds a one-arm run. The filter still refuses outcomes and every column the spec doesn't name.
+
+3. A non-numeric primary outcome is a refusal, not a warning, because the decision rule is in its units. Keep the warning for secondary outcomes.
+
+4. More tests:
+- T2 also reads the sampled file back and checks that every row equals the same row in the original data, cell by cell. Report counts only.
+- T3b: a numeric filter, --filter "recency <= 6". Rows before and after, and N per arm.
+- T6: in a temporary folder, build three variants of hillstrom.toml and show me each plan.md and printed run prompt: no decision rule; one arm, using point 2; direction = decrease with opposite_effect = true. Text only, no analysis.
+
+On the B7 check: if the deny doesn't take effect mid-session, tell me, and I'll check it by hand in a fresh session after the merge.
+
+Go ahead with the build.
+````
+
+#### 54. 2026-11-23 17:32:57
+
+````text
+Use your recommendation, with one addition. When opposite_effect is on, the line after the contradiction lines reads: "Small effect" and "Opposite effect" count as neither "Effect" nor "No meaningful effect" in this section. So a harmful arm never triggers a contradiction unless the spec says it should.
+
+In TEMPLATE.toml and kit/README.md, add one sentence and an example: an against line may name "Opposite effect" directly, for example: one arm meets "Effect" while the other meets "No meaningful effect" or "Opposite effect". The spec writer decides which way it counts before seeing any results, and the agent applies the line as written.
+
+Re-run T1 (it must stay identical) and T5, show me T5's new plan.md diff, commit, then start Part B at B1.
+````
+
+#### 55. 2026-11-23 17:35:09
+
+````text
+B1 is OK, with your reading of all three flags:
+1. ERROR_ANALYSIS.md: write the full file names, path strings only.
+2. Generators: no change beyond the three path constants. In appendix/README.md, say that a run 4 or run 5 folder rebuilt from the current tree would carry the appendix paragraph and deny entries, which tell the agent it may be in a test. To rebuild those runs exactly, use a separate checkout of commit 0f66ae7 outside the repo (for example git worktree add ../rebuild-0f66ae7 0f66ae7) and run the generator there.
+3. README.md: src/ in front of the script names and full file names in the text, facts unchanged.
+
+REFLECTION.pdf and the data/raw/<file>.csv placeholder in kit/README.md are the two expected misses in B6a; list them as expected.
+
+One addition to the B8 report: show me the new README.md in full, and the output of git diff --word-diff main -- ANALYSIS.md ERROR_ANALYSIS.md, so I can confirm only paths changed there.
+
+Go ahead with B2 to B8.
+````
