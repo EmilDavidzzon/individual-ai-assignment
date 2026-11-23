@@ -43,7 +43,7 @@ The agent is Claude Code, an AI coding tool that reads files, runs Python and wr
 
 | File | Role |
 |---|---|
-| `AGENTS.md` | The agent's standing rules, 21 of them. Runs 1 to 5 used rules 1 to 15 (`git show f09b701:AGENTS.md`), and rules 16 to 21 were added on 19 Nov from the mistakes in `mistakes.md` |
+| `AGENTS.md` | The agent's standing rules, 21 of them. Runs 1 to 5 used rules 1 to 15 (`git show f09b701:AGENTS.md`); rules 14 and 15 were added during run 1, after its data report, and rules 16 to 21 were added on 19 Nov from the mistakes in `mistakes.md` |
 | `CLAUDE.md` | Makes Claude Code load `AGENTS.md` and run Python through uv |
 | `.claude/settings.json` | Blocks web search, web fetch, curl and wget, so the agent cannot look up the study with them, and blocks Claude Code's file tools from reading `appendix/` |
 | `kit/` | Builds a run folder with these rules for any randomized experiment, and prints the prompt. Added on 23 Nov, after the five runs |
