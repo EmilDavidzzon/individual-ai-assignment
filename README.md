@@ -1,8 +1,8 @@
-# Re-analysis of a randomized e-mail experiment with an AI agent
+# An AI agent that re-analyses randomized experiments
 
 Individual AI Project, 20595 Business Analytics, Emil Fekete Davidsson.
 
-I built an AI agent with Claude Code and used it to re-analyse a randomized experiment, in which 64,000 customers were each assigned to a men's e-mail, a women's e-mail or no e-mail. I then tested the agent by running it five times under different conditions and checking its work against sources it could not influence. The kit in `kit/` runs the same agent on any randomized experiment.
+I built an AI agent with Claude Code that re-analyses randomized experiments: it estimates the treatment effects, checks balance and looks for groups where the effect differs, under rules I wrote and a plan fixed before any outcome is seen. I developed and tested it on one experiment, the Hillstrom e-mail test, in which 64,000 customers were each assigned to a men's e-mail, a women's e-mail or no e-mail. I chose it because its main results can be checked by hand and against a published analysis. `ANALYSIS.md` is the full re-analysis of that experiment. I ran the agent five times under different conditions, including on a disguised copy of the data and on made-up data, and checked its work against sources it could not influence. The kit in `kit/`, added after those runs, sets the same agent up on any randomized experiment.
 
 ## Run the agent on your own experiment
 
