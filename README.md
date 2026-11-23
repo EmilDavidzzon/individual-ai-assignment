@@ -87,7 +87,7 @@ Then run the scripts in order, each with `uv run python <script>`.
 | `src/10_m10_band_check.py` | `results/m10_band_check.md` |
 | `src/11_duplicates_sensitivity.py` | `results/duplicates_sensitivity.md` (robustness check added on 22 Nov, after all results were known) |
 
-Re-running `src/00_deidentify.py` to `src/10_m10_band_check.py` from a fresh clone reproduces every results file, and only the `run on <date>` line changes (checked on macOS, 14 Nov 2026, see `appendix/verification/01_replication_check.md`). `src/11_duplicates_sensitivity.py` checks itself by asserting that its full-sample numbers equal the committed ones.
+Re-running `src/00_deidentify.py` to `src/10_m10_band_check.py` from a fresh clone reproduces every results file, and only the `run on <date>` line changes (checked on macOS, 14 Nov 2026, see `appendix/verification/01_replication_check.md`). On 23 Nov 2026 one more line differed: the size of the rounding gap between the two calculations in the rule 8 check, in section 6 of results/balance.md. That line prints an unrounded number at rounding-error size, which depends on the computer's maths library, so it can differ on other machines. No estimate, confidence interval, p-value or N changed. `src/11_duplicates_sensitivity.py` checks itself by asserting that its full-sample numbers equal the committed ones.
 
 ## Re-run the agent
 
