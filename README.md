@@ -2,7 +2,7 @@
 
 Individual AI Project, 20595 Business Analytics, Emil Fekete Davidsson.
 
-I built an AI agent with Claude Code that re-analyses randomized experiments: it estimates the treatment effects, checks balance and looks for groups where the effect differs, under rules I wrote and a plan fixed before any outcome is seen. I developed and tested it on one experiment, the Hillstrom e-mail test, in which 64,000 customers were each assigned to a men's e-mail, a women's e-mail or no e-mail. I chose it because its main results can be checked by hand and against a published analysis. `ANALYSIS.md` is the full re-analysis of that experiment. I ran the agent five times under different conditions, including on a disguised copy of the data and on made-up data, and checked its work against sources it could not influence. The kit in `kit/`, added after those runs, sets the same agent up on any randomized experiment.
+I built an AI agent with Claude Code that re-analyses randomized experiments: it estimates the treatment effects, checks balance and looks for groups where the effect differs, under rules I wrote and a plan set before any outcome was compared between arms, with every later change logged. I developed and tested it on one experiment, the Hillstrom e-mail test, in which 64,000 customers were each assigned to a men's e-mail, a women's e-mail or no e-mail. I chose it because its main results can be checked by hand and against a published analysis. `ANALYSIS.md` is the full re-analysis of that experiment. I ran the agent five times under different conditions, including on a disguised copy of the data and on made-up data, and checked its work against sources it could not influence. The kit in `kit/`, added after those runs, sets the agent up on any randomized experiment, with all 21 of its current rules (the five runs used the first 15).
 
 ## Run the agent on your own experiment
 
@@ -54,7 +54,7 @@ Nothing in `appendix/` is part of the agent.
 
 For this project's data, the agent worked from these files and left these behind:
 
-- `plan.md`: the question, the estimator and the verdict rule, written before any outcome was analysed. The line on negative interactions and two readings in "Against B" were set after the primary and secondary results were known, before any interaction was estimated; `results/summary.md` section 9 says so.
+- `plan.md`: the question, the estimator and the verdict rule, written before any outcome was compared between arms. The line on negative interactions and two readings in "Against B" were set after the primary and secondary results were known, before any interaction was estimated; `results/summary.md` section 9 says so.
 - `data/README.md`: what each column means.
 - `data/raw/email_test.csv`: the original data. **Never edit anything in `data/raw/`.**
 - `src/`: the code the agent wrote in run 1, numbered in run order. The code it wrote in the solo runs is in `appendix/runs/run2/src/` to `appendix/runs/run5/src/`.
