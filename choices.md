@@ -154,3 +154,45 @@ Seeds: src/11 uses no randomness. No subagents used.
 | 11 duplicates | specification | extra content in the results file | Added SE columns in sections 3–4 and a section 5 with the AGENTS.md rule 8 checks (raw means and N next to each model) | Rule 8 asks for the raw comparison next to each model; SE was in the original tables. No interpretation added. | No |
 | 11 duplicates | specification | which committed values to assert | Estimates, CI bounds and N for primary, secondary and interactions (also both within-group effects for interactions), compared as the same 3-decimal strings; SE and p not asserted | User asked for every estimate and CI bound to 3 decimals; N added as a cheap extra check. | No |
 | 11 duplicates | specification | commit | Not committed until the user says OK | User's instruction replaces AGENTS.md rule 15 for this task. | Yes: user's instruction |
+
+## Appended 2026-11-23: kit and repository layout (no analysis)
+
+Tooling and file layout only. No data was analysed, no outcome was compared between arms, and the agent was not run. plan.md, AGENTS.md, data/, src/ and results/ are unchanged. Rule 20: yes, I recognise the study (it is named in ANALYSIS.md and in the request); nothing I remember about it was used.
+
+| Script / result | Model ID |
+|---|---|
+| kit/new_run.py, kit/texts.py, kit/specs/hillstrom.toml, kit/specs/TEMPLATE.toml, kit/specs/example_synthetic.toml, kit/README.md | claude-opus-5-5 |
+| README.md (rewritten), path strings in ANALYSIS.md and ERROR_ANALYSIS.md, appendix/README.md, the added section in appendix/prompts.md, the note line in mistakes.md | claude-opus-5-5 |
+| .claude/settings.json and CLAUDE.md (appendix entries), path constants in appendix/disguise/make_disguised.py and appendix/synth/make_synthetic.py | claude-opus-5-5 |
+
+Seeds: the kit draws at random only with --sample, and refuses it without --seed. Its tests used seed 1. No subagents used. Type is "tooling" or "layout" here, because no choice was about preprocessing, specification or inference in an analysis.
+
+| Step | Type | Options | Pick | Why | Asked? |
+|---|---|---|---|---|---|
+| kit | tooling | pyproject.toml, uv.lock and .python-version: read the root's / keep copies in kit/ | Read the root's, with this repository's name taken out | The request said both; copies could drift. | Yes: user picked my recommendation |
+| kit | tooling | history_segment in the exploratory list of a built plan | Added spec field `covariates.derived`: such covariates stay in balance and leave that list | Root plan.md leaves it out, because it is the band of history. | Yes: user approved |
+| kit | tooling | name of the spec for this data | kit/specs/hillstrom.toml | The user's name; ANALYSIS.md already names the study. | Yes: user approved |
+| kit | tooling | verdict for a significant effect in the other direction | "Opposite effect" line, on by default, off in hillstrom.toml | Otherwise a harmful arm is called "No meaningful effect". | Yes: user's wording; its place, after "Small effect" and before "Otherwise", is mine |
+| kit | tooling | how "Opposite effect" counts in the contradiction lines | Counts as neither "Effect" nor "No meaningful effect", unless an `against` line names it | Otherwise the lines can be read both ways. | Yes: user approved and added the exception |
+| kit | tooling | what a filter may name | Covariates, the cluster column and the treatment column; arms are checked after the filter | Dropping a whole arm is a valid subset; outcomes and unnamed columns break or may break randomization. | Yes: user's instruction |
+| kit | tooling | filters that name the treatment and keep different rows in different arms | Refused | Allowing the treatment column made this possible, and it breaks the randomization. | No (reported in A4) |
+| kit | tooling | other refusals beyond the request | --sample without --seed or larger than the data; a cluster in more than one arm; `against` or `notes` without a decision rule; CLAUDE.local.md or a .claude/CLAUDE.md above --out; unknown spec fields | Each would make the run folder wrong or not repeatable. | Yes: user approved, except unknown fields (in the approved design, not asked separately) |
+| kit | tooling | non-numeric primary outcome: warn / refuse | Refuse; warn for secondary outcomes | The decision rule is in its units. | Yes: user's instruction |
+| kit | tooling | printing unexpected treatment values (rule 1) | Print value and count for at most 10 of them; with more, counts only | With more, the column is probably not the treatment. | Yes: user approved |
+| kit | tooling | errors from pandas in a filter | Show the error's type only | The full message can quote a data value (rule 1). | No |
+| kit | tooling | how a subset is taken | Filter first, then a simple random sample across all arms; original row order; every cell kept as its text; no subset = byte copy | Values in the run folder equal the original cell by cell. | Yes: user approved the design |
+| kit | tooling | what the run folder's data/README.md says about a subset | Rows before and after, filter, sample, seed, rows per arm; a copied dictionary also says this section wins where numbers differ | A copied dictionary's counts describe the full data. | Rows per arm and the last sentence: No |
+| kit | tooling | columns without a role in a built data/README.md | Undescribed ones listed as "must not be used"; described ones listed as having no role in plan.md | The agent would otherwise have to guess. | No |
+| kit | tooling | run prompt when plan.md has no secondary outcomes | Drop those words too; add a comma where "with the decision rule" would read as covering the next part | The prompt would name something plan.md lacks. | Yes: user approved |
+| kit | tooling | "a" or "an" before the treatment word | By its first letter | Simple; can be wrong for words like "hour". | No |
+| T6 | tooling | one-arm variant of hillstrom.toml | Mechanism A left out, remaining letters shifted, one interaction | Mechanism A compares two e-mail arms. | No |
+| B1 | layout | how to find moving paths | Four folder names followed by a slash, plus prompts.md, in every tracked text file | Finds the mentions with or without backticks. | No |
+| B3 | layout | short forms such as `verification/02` in ERROR_ANALYSIS.md, and bare script names in README.md | Full file names | They were not real paths. | Yes: user approved |
+| B3 | layout | README.md's "Start here" and "Where the evidence lives" lists | Folded into the new sections | The user's section list has no place for them, and the facts are kept. | No |
+| B4 | layout | which messages the new section of appendix/prompts.md holds | Messages 52 to 55, typed up to that step | The step says "so far"; later messages came after it, and the appendix is now locked. | No |
+| B5 | layout | form of the table of moved paths | All files and folders; old paths in plain text, new ones in backticks | The link check then counts only paths that should exist. | No |
+| B6a | layout | expected misses | REFLECTION.pdf (not added yet) and the placeholder in kit/README.md | Neither is a broken path. | Yes: user approved |
+| B6b | layout | results/balance.md section 6: largest rounding gap between the OLS slope and the raw difference is 8.97e-14 in the committed file and 2.28e-13 in every rerun (branch and main, 23 Nov); all other results lines equal apart from "run on", images and data/derived identical | Accepted; results/balance.md left as committed; one sentence added to README.md | Not caused by this branch. Likely the maths library in macOS (updated 15 Nov), but I am not certain. The script's own limit is 1e-9, and no estimate, CI, p-value or N changed. | Yes: user's decision and wording |
+| B6c | layout | key.md lines that may differ | "run on" and "Run folder written" | The second records --out. | Yes: user approved |
+| B6e | layout | how to show that nothing uses the archive | Search of kit/ and src/, plus src/00 to src/11 and kit T1 in a clone with appendix/ deleted | Stronger than a search alone. | No |
+| B7 | layout | checking that a Grep in appendix/ is refused | A shell grep, because this session has no Grep tool | Refused, as was the Read tool. | No |
