@@ -8,14 +8,14 @@ The kit itself analyses nothing. It checks the spec and the data, copies and wri
 
 You need [uv](https://docs.astral.sh/uv/) and Claude Code. Run the commands from the folder that holds this repository's `pyproject.toml`.
 
-1. **Write a spec.** Copy `kit/specs/TEMPLATE.toml`, fill it in, and do it before you look at any outcome. `kit/specs/hillstrom.toml` (this project's data) and `kit/specs/example_synthetic.toml` are filled-in examples.
+1. **Write a spec.** Copy `kit/specs/TEMPLATE.toml`, fill it in, and do it before you look at any outcome. `kit/specs/hillstrom.toml` (this project's data) and `kit/specs/example_synthetic.toml` are filled-in examples. Only the first builds as it is: the second is for the made-up test data of run 5, which is not in this repository.
 2. **Build the folder.** It must be new or empty, and outside any git repository.
 
    ```bash
    uv run python kit/new_run.py --spec my_spec.toml --out ~/my_run
    ```
 
-3. **Run the agent.** Open Claude Code in the new folder, check that `/model` shows claude-opus-5-5 at high effort, switch to auto mode, and paste the prompt the kit printed.
+3. **Run the agent.** Open Claude Code in the new folder, check that `/model` shows claude-opus-5-5 at high effort, switch to auto mode (Shift+Tab cycles the modes), and paste the prompt the kit printed.
 
 Options for step 2:
 
@@ -23,7 +23,7 @@ Options for step 2:
 |---|---|
 | `--data <csv>` | Uses this CSV instead of the one in the spec |
 | `--sample N --seed S` | Keeps N rows at random. The same seed always gives the same rows |
-| `--filter "<pandas query>"` | Keeps the rows that match, for example `"region == 'North'"` or `"age <= 40"`. Runs before the sample |
+| `--filter "<pandas query>"` | Keeps the rows that match, for example `"region == 'North'"` or `"age <= 40"`. Values must match the data exactly, capitals included. Runs before the sample |
 
 A filter can also drop a whole arm: list only the arms you keep in the spec and add, for example, `--filter "group != 'Arm B'"`.
 

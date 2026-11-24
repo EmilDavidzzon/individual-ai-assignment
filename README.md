@@ -6,8 +6,10 @@ I built an AI agent with Claude Code that re-analyses randomized experiments: it
 
 ## Run the agent on your own experiment
 
+You need [uv](https://docs.astral.sh/uv/), which fetches Python 3.13 and the packages by itself, and [Claude Code](https://code.claude.com/docs/en/quickstart) with an account that includes it (a paid Claude plan or API credit, not the free plan). The kit sets `claude-opus-5-5`, the model of runs 1, 2, 4 and 5. If your account lacks it, pick another with `/model`: run 3 used `claude-sonnet-5-5` and got the same estimates and verdicts.
+
 1. **Write a spec.** Copy `kit/specs/TEMPLATE.toml` and fill it in, before you look at any outcome: where the data is, the arms, the outcomes, what each column means and, if you have one, the rule for a verdict.
-2. **Build a run folder.** The kit checks the spec and the data, and writes the agent's rules, a plan and your data into a new folder.
+2. **Build a run folder.** Run the kit from this repository's folder. It checks the spec and the data, and writes the agent's rules, a plan and your data into a new folder outside the repository.
 
    ```bash
    uv run python kit/new_run.py --spec my_spec.toml --out ~/my_run
@@ -17,16 +19,18 @@ I built an AI agent with Claude Code that re-analyses randomized experiments: it
 
 `kit/README.md` explains every field of the spec, what the kit refuses and why, and the limits. `kit/specs/hillstrom.toml` is the spec for this project's own data.
 
+I built and tested the agent in Claude Code only. In OpenCode, the course's tool, the run folder's `AGENTS.md`, `plan.md` and data carry over, but `CLAUDE.md` and `.claude/settings.json` don't: nothing blocks its web tools, no model or effort is set, and nothing tells it to run Python through uv, so add "run Python with `uv run python`" to the prompt. I have not tested it there.
+
 ## The four required parts
 
 | Part | Where |
 |---|---|
-| The code of the agent | The agent's rules and settings, the kit that sets it up on other data, and the code it wrote; see 'What the agent is' below |
+| The code of the agent | `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json` (rules and settings), `kit/` (sets it up on other data) and `src/` (the code it wrote); see 'What the agent is' below |
 | README | This file |
 | Error analysis | `ERROR_ANALYSIS.md`, with the full log in `mistakes.md` and the check reports in `appendix/verification/` |
 | Reflection | `REFLECTION.pdf` (one page) |
 
-The analysis itself is written up in `ANALYSIS.md`.
+The course grades three things: the analysis, in `ANALYSIS.md`; the verification, in section 1 of `ERROR_ANALYSIS.md` and the check reports in `appendix/verification/`; and the reflection, in `REFLECTION.pdf`.
 
 Where to start:
 
@@ -70,7 +74,9 @@ Needs [uv](https://docs.astral.sh/uv/) and internet access to install packages. 
 uv sync
 ```
 
-Then run the scripts in order, each with `uv run python <script>`.
+Then run the scripts in order, each with `uv run python <script>`. On macOS or Linux, all twelve in order, stopping at the first error: `for f in src/*.py; do uv run python "$f" || break; done`.
+
+On Windows, run `$env:PYTHONUTF8 = "1"` in PowerShell first. Without it `src/09_data_dictionary_checks.py` and `src/10_m10_band_check.py` stop with a UnicodeEncodeError, because they write characters that Windows' default text encoding lacks.
 
 | Script | Writes |
 |---|---|
@@ -87,11 +93,17 @@ Then run the scripts in order, each with `uv run python <script>`.
 | `src/10_m10_band_check.py` | `results/m10_band_check.md` |
 | `src/11_duplicates_sensitivity.py` | `results/duplicates_sensitivity.md` (robustness check added on 22 Nov, after all results were known) |
 
-Re-running `src/00_deidentify.py` to `src/10_m10_band_check.py` from a fresh clone reproduces every results file, and only the `run on <date>` line changes (checked on macOS, 14 Nov 2026, see `appendix/verification/01_replication_check.md`). On 23 Nov 2026 one more line differed: the size of the rounding gap between the two calculations in the rule 8 check, in section 6 of results/balance.md. That line prints an unrounded number at rounding-error size, which depends on the computer's maths library, so it can differ on other machines. No estimate, confidence interval, p-value or N changed. `src/11_duplicates_sensitivity.py` checks itself by asserting that its full-sample numbers equal the committed ones.
+Re-running `src/00_deidentify.py` to `src/10_m10_band_check.py` from a fresh clone reproduces every results file, and only the `run on <date>` line changes (checked on macOS, 14 Nov 2026, see `appendix/verification/01_replication_check.md`). On 23 Nov 2026 one more line differed: the size of the rounding gap between the two calculations in the rule 8 check, in section 6 of results/balance.md. That line prints an unrounded number at rounding-error size, which depends on the computer's maths library, so it can differ on other machines. No estimate, confidence interval, p-value or N changed. On another system the four images can also come out as different files with the same picture: on Linux (24 Nov 2026) every pixel was identical and only the file size differed. `src/11_duplicates_sensitivity.py` checks itself by asserting that its full-sample numbers equal the committed ones.
 
 ## Re-run the agent
 
-Open Claude Code in the project folder. It loads `AGENTS.md` through `CLAUDE.md`.
+Don't start the agent in this folder now: `src/` and `results/` already hold run 1's answers. To run it yourself, on this project's data too, build a fresh folder with the kit:
+
+```bash
+uv run python kit/new_run.py --spec kit/specs/hillstrom.toml --out ~/hillstrom_run
+```
+
+Add `--sample 20000 --seed 1` for a random sample, or `--filter "zip_code == 'Urban'"` for one group of customers. The five runs were set up like this:
 
 - **Run 1** (this folder, `claude-opus-5-5`) used plan mode, with the data-report prompt and the five step prompts in `appendix/prompts.md` (messages 8, 16, 18, 21, 24 and 26).
 - **Runs 2 and 3** (solo runs, run 2 on `claude-opus-5-5` and run 3 on `claude-sonnet-5-5`) each ran in a fresh folder holding only the nine files listed in `appendix/prompts.md` message 15, plus empty `src/`, `results/` and `data/derived/` folders, after `uv sync`. The agent got the single prompt in `appendix/prompts.md` (messages 43 and 44) and ran in auto mode.
