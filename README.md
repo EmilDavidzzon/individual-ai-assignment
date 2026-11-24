@@ -121,7 +121,7 @@ Three things to know before you do:
 
 `appendix/` holds the material I used to develop and test the agent. It is there so that a reader can check how the agent was built, how it behaved and how its errors were found. Nothing in it is used: run folders built by the kit never contain it, and Claude Code opened at the root is told not to read it (`CLAUDE.md`) and is blocked from reading it with its file tools (`.claude/settings.json`).
 
-- `appendix/README.md` says what each part is, and lists every path that moved there on 23 Nov 2026. The logs at the root (`mistakes.md`, `choices.md`) and the files in the appendix use the paths from before the move.
+- `appendix/README.md` says what each part is, and which folders moved there on 23 Nov 2026. The logs at the root (`mistakes.md`, `choices.md`) and the files in the appendix use the paths from before the move.
 - `appendix/prompts.md` holds every prompt I typed in the sessions for the setup, the five runs, the 12 Nov review, the 22 Nov duplicates check and, up to the point where it was written, the 23 Nov session that built the kit. The prompts for the checks are in `appendix/verification/`.
 - `appendix/verification/` holds the reports of the checks run in separate sessions, copied word for word, and the independent recomputation for the duplicates check. See `appendix/verification/README.md`.
 - `appendix/runs/run2/` and `appendix/runs/run3/` hold the archived outputs (scripts, results, choices.md) of the two solo runs on the original data. Their scripts do not run in place.
