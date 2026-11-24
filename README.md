@@ -32,6 +32,27 @@ I built and tested the agent in Claude Code only. In OpenCode, the course's tool
 
 The course grades three things: the analysis, in `ANALYSIS.md`; the verification, in section 1 of `ERROR_ANALYSIS.md` and the check reports in `appendix/verification/`; and the reflection, in `REFLECTION.pdf`.
 
+## How the repo is structured
+
+```text
+README.md                                 this file
+ANALYSIS.md                               the re-analysis of the Hillstrom e-mail test
+ERROR_ANALYSIS.md                         the errors the agent made, where they were, and how I analysed them
+REFLECTION.pdf                            one-page reflection
+AGENTS.md                                 the agent's 21 standing rules
+CLAUDE.md                                 makes Claude Code load AGENTS.md and run Python through uv
+.claude/settings.json                     blocks web search, web fetch, curl and wget, and reading or editing appendix/
+kit/                                      sets the agent up on any randomized experiment
+plan.md                                   the question, the estimator and the decision rule
+data/                                     the raw data, the de-identified copy, and data/README.md, the data dictionary
+src/                                      the analysis scripts, numbered in run order
+results/                                  every table and figure, each made by one script in src/
+choices.md                                every choice plan.md left open, with the model behind each script
+mistakes.md                               the full log of the agent's mistakes and of my checks
+appendix/                                 how the agent was developed and tested; nothing uses it
+pyproject.toml, uv.lock, .python-version  the Python version and packages, for uv
+```
+
 Where to start:
 
 1. `ANALYSIS.md` for what the experiment shows.
